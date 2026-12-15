@@ -5,3 +5,5 @@ Datenbankname, Datenformat und Supabase-Synchronisierung sind unverändert. Kein
 Geprüft: JS-Syntax, isolierter Chromium-Test (390 x 844) mit Testdaten für Navigation, zwei Zelte und Pflanzen, rückwirkenden Eintrag, Kostenansicht und Backup-Dialog. Datenbank und Cloud im Test deaktiviert. Echter Login, Fotos, Synchronisierung, Backup/Restore und Service Worker auf dem Samsung noch zu testen. Keine Garantie für Fehlerfreiheit.
 
 4.1: Klimakarten und eigene Referenzprofile, JSON-Import/Export. Keine vorgegebenen Werte. Speicherstruktur unverändert.
+
+4.2: Persönliche Nutzervorgaben als Standardprofile; gespeicherte Profile haben Vorrang. Keine wissenschaftliche Validierung. Keimung und Mittelblüte ohne eigene Vorgabe bleiben leer. Trocknung zeigt einen Hinweis statt VPD. URL ?v=42. Kein SQL-Update.
