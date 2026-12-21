@@ -1,2 +1,2 @@
-GrowBuddy 4.4 – Fotogalerie
-Alle neun Dateien gemeinsam hochladen, inklusive gallery.js. Bestehende Datenbank, Cloud und IndexedDB bleiben unverändert. Galerie liest vorhandene Fotos, filtert nach Zelt, Pflanze und Monat und ermöglicht Vergleich, Einzelansicht, Download und Mehrfachupload. Fotos werden wie bisher auf bis zu 1400 Pixel Kantenlänge verkleinert. Das gewählte Aufnahmedatum gilt für alle Fotos eines Mehrfachuploads. Kein Löschen oder Kopieren der alten Daten nötig. 
+GrowBuddy 4.5 – Pflanzenprofil
+Alle zehn Dateien gemeinsam hochladen. Bestehende Datenbank, Cloud und IndexedDB bleiben unverändert. Neu: Pflanzenprofil mit Titelbild, Übersicht, Tagebuch, Fotos, chronologischem Verlauf und Stammdaten. Ein gewähltes Titelbild wird als Verweis auf den vorhandenen Fotoeintrag gespeichert; ohne Auswahl dient das neueste Foto als Titelbild. Historische Einträge bleiben nach einem Zeltwechsel der Pflanze zugeordnet. Die Fotogalerie aus 4.4 bleibt enthalten.
