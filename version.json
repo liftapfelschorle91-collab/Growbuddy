@@ -1,0 +1,9 @@
+{
+  "version": "4.9",
+  "released": "2026-12-22",
+  "notes": [
+    "Automatische Update-Erkennung beim Öffnen, bei Rückkehr zur App und regelmäßig im Vordergrund.",
+    "Geprüfte Programmdateien werden vor der Aktivierung vollständig geladen.",
+    "Neustart erst nach Bestätigung und erfolgreicher lokaler Speicherung und Cloud-Synchronisierung."
+  ]
+}
