@@ -41,20 +41,36 @@ function calValidatePhase(p,phase,when){
 function calRecordPhase(ids,phase,when){
  const targets=data.plants.filter(p=>ids.includes(p.id));if(!targets.length)throw Error('Bitte eine Pflanze auswählen.');
  for(const p of targets)calValidatePhase(p,phase,when);
- for(const p of targets){calEnsurePhaseHistory(p);const current=calPhaseAt(p,when);if(current?.phase===phase)continue;data.entries.unshift(calPhaseEntry(p,phase,when));calRefreshCurrentPhase(p);}
+ safeCheckpoint('Vor Phasenkorrektur',data);
+ for(const p of targets){
+   calEnsurePhaseHistory(p);
+   // One effective phase per calendar day: correct an existing switch on that date.
+   const same=calPhaseRecords(p).filter(e=>e.date===when).at(-1);
+   if(same)same.note=phase;else data.entries.unshift(calPhaseEntry(p,phase,when));
+   calRefreshCurrentPhase(p);
+ }
  changed();
 }
 function calSavePlant(p,n,existing){
  const when=n.phaseStart||n.start, phase=n.phase;
- if(!calValidDate(n.start))throw Error('Bitte gültiges Startdatum eingeben.');
+ if(!calValidDate(n.start)||n.start>today())throw Error('Bitte gültiges Startdatum eingeben.');
  calValidatePhase(n,phase,when);
  if(existing){
-   const old=calPhaseAt(p,today());calEnsurePhaseHistory(p);
+   const old=calPhaseAt(p,today());
+   const history=calPhaseHistory(p);
+   const other=history.filter(e=>e!==old?.event&&!(old?.event?.legacy&&e.legacy)&&!(old?.event?.id&&e.id===old.event.id));
+   if(other.some(e=>e.date<n.start))throw Error('Der neue Pflanzenstart liegt nach einem gespeicherten Phasenbeginn. Bitte korrigiere die Daten unter Phasen bearbeiten.');
+   const phaseChanged=old?.phase!==phase||old?.start!==when;
+   if(phaseChanged&&other.some(e=>e.date===when&&when!==old?.start))throw Error('An diesem Datum ist schon ein Phasenwechsel gespeichert. Bitte korrigiere beide Daten unter Phasen bearbeiten.');
+   if(phaseChanged&&other.some(e=>e.date>when&&e.date<=today()))throw Error('Nach diesem Datum liegt ein weiterer Phasenwechsel. Bitte korrigiere die Reihenfolge unter Phasen bearbeiten.');
+   if(phaseChanged)safeCheckpoint('Vor Phasenkorrektur',data);
+   calEnsurePhaseHistory(p);
    n.phaseTracked=true;
-   if(old?.phase!==phase||old?.start!==when){
-     // Editing the date of the currently recorded phase corrects that entry; a new phase becomes a new record.
-     if(old?.phase===phase&&old.event&&!old.event.legacy){const row=data.entries.find(e=>e.id===old.event.id);if(row)row.date=when;else data.entries.unshift(calPhaseEntry(n,phase,when));}
-     else if(old?.phase===phase){const row=calPhaseRecords(p).filter(e=>e.date===old.start&&e.note===phase).at(-1);if(row)row.date=when;else data.entries.unshift(calPhaseEntry(n,phase,when));}
+   // The edit form corrects the actual current record, rather than adding an older
+   // row that would be overridden by the former current record.
+   if(phaseChanged){
+     const row=old?.event?.legacy?calPhaseRecords(p).filter(e=>e.date===old.start&&e.note===old.phase).at(-1):data.entries.find(e=>e.id===old?.event?.id);
+     if(row){row.date=when;row.note=phase;}
      else data.entries.unshift(calPhaseEntry(n,phase,when));
    }
    data.plants=data.plants.map(x=>x.id===p.id?n:x);
@@ -63,9 +79,59 @@ function calSavePlant(p,n,existing){
  changed();
 }
 function calEditEntry(e,form){
+ if(!e)throw Error('Eintrag nicht gefunden.');
  const attrs=Object.fromEntries(form),p=e.type==='Phase'?data.plants.find(x=>x.id===e.plant):null;
- if(p){calValidatePhase(p,attrs.note,attrs.date);calEnsurePhaseHistory(p);}
+ if(p){
+   calValidatePhase(p,attrs.note,attrs.date);
+   if(attrs.date!==e.date&&calPhaseHistory(p).some(x=>x.id!==e.id&&x.date===attrs.date))throw Error('An diesem Datum ist bereits ein Phasenwechsel gespeichert. Bitte korrigiere beide Daten unter Phasen bearbeiten.');
+   safeCheckpoint('Vor Phasenkorrektur',data);calEnsurePhaseHistory(p);
+ }
  Object.assign(e,attrs);if(p)calRefreshCurrentPhase(p);changed();
+}
+const calMainPhases=['Keimung','Wachstum','Blüte','Trocknung'];
+function calTimelineRows(p){
+ const history=calPhaseHistory(p);
+ return [...history.map(e=>({event:e,phase:e.note,when:e.date})),...calMainPhases.filter(phase=>!history.some(e=>e.note===phase)).map(phase=>({event:null,phase,when:''}))];
+}
+function calTimelineSignature(p){return JSON.stringify([p.start,calPhaseHistory(p).map(e=>[e.id||'',e.note,e.date,e.time||''])]);}
+function calSaveTimeline(p,rows,form,signature){
+ const live=data.plants.find(x=>x.id===p.id);
+ if(!live||calTimelineSignature(live)!==signature)throw Error('Die Phasen wurden inzwischen geändert. Bitte öffne den Editor erneut.');
+ const start=form.get('start');
+ if(!calValidDate(start)||start>today())throw Error('Bitte gültigen Pflanzenstart eingeben.');
+ const proposed=rows.map((r,i)=>({r,phase:r.event?form.get('phase'+i):r.phase,when:form.get('date'+i)||''}));
+ for(const x of proposed){
+   if(!x.when){if(x.r.event)throw Error('Bitte ein Datum für jede bestehende Phase angeben.');continue;}
+   calValidatePhase({...live,start},x.phase,x.when);
+ }
+ const filled=proposed.filter(x=>x.when);
+ // Do not discard old same-day records. Reject only newly created date collisions.
+ for(let i=0;i<filled.length;i++)for(let j=i+1;j<filled.length;j++){
+  const a=filled[i],b=filled[j];
+  if(a.when===b.when&&!(a.r.event&&b.r.event&&a.r.when===a.when&&b.r.when===b.when))throw Error('Für '+de(a.when)+' sind zwei Phasen eingetragen. Bitte unterschiedliche Startdaten wählen.');
+ }
+ safeCheckpoint('Vor Phasenverlauf-Korrektur',data);
+ calEnsurePhaseHistory(live);
+ for(const x of filled){
+   if(x.r.event){
+     const old=x.r.event;
+     const row=old.legacy?calPhaseRecords(live).filter(e=>e.note===old.note&&e.date===old.date).at(-1):data.entries.find(e=>e.id===old.id);
+     if(row){row.note=x.phase;row.date=x.when;}
+   }else data.entries.unshift(calPhaseEntry(live,x.phase,x.when));
+ }
+ live.start=start;
+ calRefreshCurrentPhase(live);
+ changed();
+}
+function calPhaseEditor(p){
+ if(!p)throw Error('Pflanze nicht gefunden.');
+ const rows=calTimelineRows(p),signature=calTimelineSignature(p);
+ const options=phases.map(x=>[x,calPhaseName(x)]);
+ const max='max="'+today()+'"';
+ const content=field('start','Pflanzenstart',p.start||today(),'date','required '+max)
+ +'<p class="muted">Ändere die Startdaten oder die Phase selbst. Freie Felder kannst du leer lassen. Der Kalender übernimmt die Reihenfolge der Daten. Spätere Phasen bleiben erhalten.</p>'
+ +rows.map((r,i)=>'<div class="phase-edit-row">'+(r.event?select('phase'+i,'Phase',options,r.phase):'<label>'+E(calPhaseName(r.phase))+'</label>')+field('date'+i,r.event?'Beginn':'Beginn (optional)',r.when,'date',(r.event?'required ':'')+max)+'</div>').join('');
+ dialog('Phasen bearbeiten · '+p.name,content,f=>calSaveTimeline(p,rows,f,signature));
 }
 function calDeleteEntry(e){const p=e?.type==='Phase'?data.plants.find(x=>x.id===e.plant):null;if(p)calEnsurePhaseHistory(p);data.entries=data.entries.filter(x=>x.id!==e?.id);for(const q of data.plants)if(q.coverPhotoId===e?.id)delete q.coverPhotoId;if(p)calRefreshCurrentPhase(p);changed();}
 const calUI={tracksExpanded:false};

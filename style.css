@@ -626,3 +626,11 @@ nav:empty{display:none}
  .home-tent-card { padding: 8px 7px 10px; }
  .home-tent-count { font-size: 11px; }
 }
+
+/* Phase correction editor */
+.phase-editor-button { display:flex;align-items:center;gap:8px;min-height:44px;background:var(--panel);border-color:var(--line);text-align:left; }
+.phase-editor-button > span:not(.glyph) { flex:1; }
+.phase-editor-button > .glyph:first-child { color:var(--green); }
+.phase-edit-row { display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);align-items:end;gap:8px;padding:8px 0;border-top:1px solid var(--line); }
+.phase-edit-row > label { min-width:0; }
+.phase-edit-row input,.phase-edit-row select { width:100%;min-width:0; }

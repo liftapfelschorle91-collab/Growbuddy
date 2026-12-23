@@ -1,4 +1,4 @@
-GrowBuddy 4.13 – Dark Graphite / Minimaler Zelt-Startbildschirm
+GrowBuddy 4.14 – Dark Graphite / Phasenkorrektur
 Stand: 23.12.2026
 
 INSTALLATION
@@ -61,6 +61,24 @@ Die Oberfläche wird künftig schrittweise vom reduzierten Startbildschirm aus a
 Automatisierter Test: exakt zwei Karten bei vorhandenen zwei Zelten, echte
 Pflanzenanzahl, passende Aktionen, unterschiedliche Symbolgrößen, unveränderte
 Daten und Zugriff auf bestehende Funktionen.
+
+FEHLERBEHEBUNG 4.14 – PHASEN NACHTRÄGLICH BEARBEITEN
+Im Pflanzenprofil unter Übersicht oder Daten > Phasen bearbeiten: beliebige
+bestehende Phasen und Startdaten korrigieren, fehlende Keimling-, Vegi-, Blüte-
+und Trocknungsphase ergänzen. Pflanzenstart darf mit korrigiert werden.
+Die vorhandenen Phasen Ernte und Abgeschlossen bleiben auswählbar.
+Bei einer Korrektur des aktuellen Phasenwechsels in Stammdaten wird der bisherige
+Eintrag korrigiert statt ein neuer, vom alten Datum überdeckter Eintrag angelegt.
+Kalender: derselbe Tag korrigiert den vorhandenen wirksamen Wechsel, eine neue
+Datumsangabe wird auch bei identischer Phase gespeichert. Die chronologische
+Reihenfolge bestimmt die aktuelle Phase. Spätere Phasen werden nicht gelöscht.
+Bei widersprüchlichen Startdaten wird der Editor mit verständlichem Hinweis nicht
+gespeichert; zuvor gespeicherte Daten bleiben erhalten. Keine zukünftigen
+Phasenstarts. Vor jeder Phase-Korrektur wird ein lokaler Checkpoint erstellt.
+Getestet: rückdatierte Korrektur, gleicher Tag, gleiche Phase mit geändertem
+Datum, Legacy-Daten, alle vier Phasen, Kalenderzählung, Speichern/Neuladen der
+serialisierten Daten sowie unveränderte Fotos und andere Pflanzen.
+Visueller Browser- und Live-Cloud-Test noch offen.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,

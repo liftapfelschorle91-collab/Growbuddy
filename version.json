@@ -1,9 +1,9 @@
 {
-  "version": "4.13",
+  "version": "4.14",
   "released": "2026-12-23",
   "notes": [
-    "Startseite reduziert: nur noch vorhandene Zelte mit eigenen Zelt-Symbolen, Namen und Pflanzenanzahl.",
-    "Alle Detailansichten und bestehenden Funktionen bleiben erhalten. Hinweis zur Vollsicherung jetzt unter Mehr.",
-    "Auto-Update unverändert; nach dem Hochladen ggf. etwas warten."
+    "Phasen-Editor im Pflanzenprofil: Keimling, Vegi, Blüte und Trocknung nachträglich korrigieren.",
+    "Bereits gespeicherte Phasenwechsel können mit Datum und Phase bearbeitet oder ergänzt werden.",
+    "Aktuelle Phase, Phasentage und Kalender werden anhand des korrigierten Verlaufs neu berechnet."
   ]
 }
