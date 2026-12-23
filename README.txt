@@ -1,4 +1,4 @@
-GrowBuddy 4.11 – Dark Graphite / P01 + P02
+GrowBuddy 4.12 – Dark Graphite / P01–P03
 Stand: 23.12.2026
 
 INSTALLATION
@@ -46,14 +46,25 @@ Automatisierter Test: alle Routen, aktiver Menüpunkt, Header, Zelt/Profile/Gale
 Zugang zu Einstellungen/Backups/Updates, Login/Ladezustand und unveränderte Daten bestanden.
 Die responsive Darstellung bei 320/390/768/900/1024/1440 px muss im Browser geprüft werden.
 
-P03 – VORBEREITET (NICHT IMPLEMENTIERT)
-Vorhandene Home-Renderzweige in app.js nutzen: Zelte und Pflanzenprofile, zuletzt vorhandene
-Einträge, bestehende Schnellaktionen, verfügbare gespeicherte Kosten und Klimareferenzen.
-Vorgesehene Karten: Zeltübersicht / Pflanzen, Kalender und letzte Einträge, Schnellzugriff.
-Nur vorhandene Daten; Referenzbereiche ausdrücklich von echten Messwerten trennen;
-keine simulierten Sensorwerte oder Gesundheitsbewertungen. Keine neuen Funktionen ohne Freigabe.
-Je nach Referenzbild Desktop-Kartenraster, Tablet zweispaltig, Mobil einspaltig.
-Nächster Schritt: P02 visuell prüfen und abnehmen, dann P03 anhand des Referenzbildes.
+P03 – IMPLEMENTIERT, VISUELLE ABNAHME OFFEN
+Orientierung am Referenzbild: kompaktes Raster in Anthrazit, Karten mit bestehenden
+Linien-Icons, klare Datenhierarchie. Breitbild und breite Tablets: zweispaltiges Raster
+(abzüglich Sidebar), Smartphone und schmale Ansichten: einspaltig.
+Zelte & Pflanzen: aktuelle Anzahl aktiver Pflanzen, je Zelt bis vier sichtbare Profile
+mit vorhandenen Titelbildern, Alter, Phase und Topf (falls vorhanden); weitere Profile
+über Zelt oder Pflanzenübersicht erreichbar. Archivpflanzen bleiben in der Pflanzenansicht.
+Klima: keine Sensoranbindung vorhanden; Temperatur/RLF/VPD als fehlend markiert.
+Letzte manuelle Messnotiz als unveränderter Text, keine Ableitung oder Simulation.
+Sollwerte bleiben in bestehenden Profilen und sind über die Karte erreichbar.
+Wasser/Nährstoffe: letzter Eintrag je Zelt und Art; 7-Tage-Verlauf zählt dokumentierte
+Einträge, keine Mengen, Termine oder Automatisierung. Zukünftige Einträge zählen nicht.
+Kosten: tatsächliche gespeicherte Ablesungen/Ausgaben, leere Werte ausdrücklich markiert.
+Notizen & Verlauf: jüngste zwei Notizen und drei weitere Einträge; der Kalender enthält
+weiterhin alle Daten. Alle sechs vorherigen Home-Schnellzugriffe und Backup-Hinweis
+bleiben verfügbar. Keine Änderung der Datenbank oder der Speicherlogik.
+Automatisierter Dashboard-Test: leere und gefüllte Zustände, Fotozuordnung, maskierte
+Texte, archivierte/zukünftige Einträge, Summen, Verlauf, Aktionen und unveränderte Daten.
+Nächster Schritt: P03 visuell abnehmen und P04 Pflanzenübersicht nach Vorgabe bearbeiten.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,
@@ -61,9 +72,9 @@ Mobile Feinanpassung und abschließender vollständiger Funktionstest.
 P01 färbt diese Ansichten lediglich ein; keine Strukturänderung erfolgt.
 
 TESTPROTOKOLL
-Bestanden: JavaScript-Syntax; Vergleich mit 4.10 (Funktionsmodule bytegleich außer
-Versionslabel und Navigationsausgabe in app.js sowie Versionskonstante in update.js); CSS-Struktur und Variablen;
-automatisierte Logiktests für Navigation, Kalender, Geräte, Galerie, Pflanzenprofil, Backups,
+Bestanden: JavaScript-Syntax; Vergleich mit 4.11 (Funktionsmodule bytegleich außer
+Versionslabel und Home-Dashboard-Ausgabe in app.js sowie Versionskonstante in update.js); CSS-Struktur und Variablen;
+automatisierte Logiktests für Dashboard, Navigation, Kalender, Geräte, Galerie, Pflanzenprofil, Backups,
 Konfliktschutz, verifizierte Release-Dateien und Update-Sicherheitsbedingungen.
 Nicht möglich: visueller Browser-Test inkl. Galerie-Interaktion im echten Browser,
 weil Chromium in der Testumgebung nicht startet. Live-Login, Supabase, Installation

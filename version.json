@@ -1,9 +1,9 @@
 {
-  "version": "4.11",
+  "version": "4.12",
   "released": "2026-12-23",
   "notes": [
-    "Dark Graphite P02: Seitenleiste auf Desktop und breiten Tablets, kompakte Navigation auf Smartphones.",
-    "Aktiver Menüpunkt und Kopfzeile zeigen die aktuelle Ansicht; alle bisherigen Ziele bleiben erhalten.",
-    "P03 Dashboard folgt nach Prüfung der Navigation."
+    "Dark Graphite P03: neues Hauptdashboard mit Zelt- und Pflanzenübersicht, Klima, Bewässerung, Kosten und Verlauf.",
+    "Vorhandene Fotos, Daten und Aktionen werden wiederverwendet; keine fiktiven Messwerte oder Sensorverbindungen.",
+    "Schnellzugriffe und Datensicherung bleiben erhalten."
   ]
 }
