@@ -1,9 +1,9 @@
 {
-  "version": "4.9",
-  "released": "2026-12-22",
+  "version": "4.11",
+  "released": "2026-12-23",
   "notes": [
-    "Automatische Update-Erkennung beim Öffnen, bei Rückkehr zur App und regelmäßig im Vordergrund.",
-    "Geprüfte Programmdateien werden vor der Aktivierung vollständig geladen.",
-    "Neustart erst nach Bestätigung und erfolgreicher lokaler Speicherung und Cloud-Synchronisierung."
+    "Dark Graphite P02: Seitenleiste auf Desktop und breiten Tablets, kompakte Navigation auf Smartphones.",
+    "Aktiver Menüpunkt und Kopfzeile zeigen die aktuelle Ansicht; alle bisherigen Ziele bleiben erhalten.",
+    "P03 Dashboard folgt nach Prüfung der Navigation."
   ]
 }
