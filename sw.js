@@ -1,22 +1,22 @@
 
 'use strict';
 // Generated release manifest: install succeeds only when every byte matches the release.
-const RELEASE={"version": "4.12", "released": "2026-12-23", "notes": ["Dark Graphite P03: neues Hauptdashboard mit Zelt- und Pflanzenübersicht, Klima, Bewässerung, Kosten und Verlauf.", "Vorhandene Fotos, Daten und Aktionen werden wiederverwendet; keine fiktiven Messwerte oder Sensorverbindungen.", "Schnellzugriffe und Datensicherung bleiben erhalten."]};
-const CACHE="growbuddy-v412-2410247d094b";
+const RELEASE={"version": "4.13", "released": "2026-12-23", "notes": ["Startseite reduziert: nur noch vorhandene Zelte mit eigenen Zelt-Symbolen, Namen und Pflanzenanzahl.", "Alle Detailansichten und bestehenden Funktionen bleiben erhalten. Hinweis zur Vollsicherung jetzt unter Mehr.", "Auto-Update unverändert; nach dem Hochladen ggf. etwas warten."]};
+const CACHE="growbuddy-v413-72a44a684e45";
 const ASSETS={
-  "index.html": "aed72e6e79ef099f9898da1b08cdfc83865eeb0a4117bbe8cd98ba683b8d41c1",
+  "index.html": "5261fbd205e8f55637bc58d4e08ee7c5eacad6796edc33930dd644f47b2f4995",
   "manifest.json": "15dea5afeff32daddcc388ed9c8b78c0f5cf11361ae081e61799151d7f4cee88",
   "icon192.png": "90d71f98e06760023f4f68a371652a5b49218c1d7c82df9d709a7711f7c27760",
   "icon512.png": "cbf0990c7332ef82845393972f3ee6ac99a26f568dce833da83532477c200ded",
-  "version.json": "b3c741c4cd2649dd576b177456decbd6a6142ecbf49b550d1317a96649e40b9d",
-  "app.js?v=412": "be9163e86d996c5901aa41aa1ad9c9d1943a7cf6c8e0cf34ce6daf3710cb923f",
-  "calendar.js?v=412": "0bb6782fe74e2f87319aa2116a9566d35de8d56f395fa3a3e84b5b152e80deb8",
-  "gallery.js?v=412": "71f68c28efea300dbcd4f681e7f9685e03c8cfe6101fd5034c3232d3ba4adc0a",
-  "profile.js?v=412": "baa8428e41967554245f700b9c762b1324e4dea6e7fb9f4f4ea7088420c0b5d8",
-  "devices.js?v=412": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
-  "safety.js?v=412": "e8bfc0038f9739025209e161a2097e97255f622b059061feb3ade6f7c83bbf11",
-  "update.js?v=412": "f74a0a3621a67df72ee2be5700c4939612b5f78b8e6eda8be95be48564e0539c",
-  "style.css?v=412": "463ca9d4a3562ea9c0ffc791d370100c01c3136440a5138b725522fe2797aca2"
+  "version.json": "ad286e2975cd2a93139f227e20dfeba473dcb00148f146e7f66c6359d5e9d054",
+  "app.js?v=413": "14e70bffa35e2bfc4b63b67bf22d29e9595dcb6dbe1981850435b47defaf8f21",
+  "calendar.js?v=413": "0bb6782fe74e2f87319aa2116a9566d35de8d56f395fa3a3e84b5b152e80deb8",
+  "gallery.js?v=413": "71f68c28efea300dbcd4f681e7f9685e03c8cfe6101fd5034c3232d3ba4adc0a",
+  "profile.js?v=413": "baa8428e41967554245f700b9c762b1324e4dea6e7fb9f4f4ea7088420c0b5d8",
+  "devices.js?v=413": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
+  "safety.js?v=413": "e8bfc0038f9739025209e161a2097e97255f622b059061feb3ade6f7c83bbf11",
+  "update.js?v=413": "fbbeae1b6dbe1e5a1cef0ef05b1ae9d4200e4e08da83d4f20b33dc5af0a94686",
+  "style.css?v=413": "68d1910a3420560b2f0352cb694ad172040f1168bde38269584b21603bc41fd4"
 };
 const scope=self.registration.scope;
 const urlFor=name=>new URL(name,scope).href;

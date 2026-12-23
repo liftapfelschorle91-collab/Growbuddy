@@ -1,9 +1,9 @@
 {
-  "version": "4.12",
+  "version": "4.13",
   "released": "2026-12-23",
   "notes": [
-    "Dark Graphite P03: neues Hauptdashboard mit Zelt- und Pflanzenübersicht, Klima, Bewässerung, Kosten und Verlauf.",
-    "Vorhandene Fotos, Daten und Aktionen werden wiederverwendet; keine fiktiven Messwerte oder Sensorverbindungen.",
-    "Schnellzugriffe und Datensicherung bleiben erhalten."
+    "Startseite reduziert: nur noch vorhandene Zelte mit eigenen Zelt-Symbolen, Namen und Pflanzenanzahl.",
+    "Alle Detailansichten und bestehenden Funktionen bleiben erhalten. Hinweis zur Vollsicherung jetzt unter Mehr.",
+    "Auto-Update unverändert; nach dem Hochladen ggf. etwas warten."
   ]
 }

@@ -1,4 +1,4 @@
-GrowBuddy 4.12 – Dark Graphite / P01–P03
+GrowBuddy 4.13 – Dark Graphite / Minimaler Zelt-Startbildschirm
 Stand: 23.12.2026
 
 INSTALLATION
@@ -46,25 +46,21 @@ Automatisierter Test: alle Routen, aktiver Menüpunkt, Header, Zelt/Profile/Gale
 Zugang zu Einstellungen/Backups/Updates, Login/Ladezustand und unveränderte Daten bestanden.
 Die responsive Darstellung bei 320/390/768/900/1024/1440 px muss im Browser geprüft werden.
 
-P03 – IMPLEMENTIERT, VISUELLE ABNAHME OFFEN
-Orientierung am Referenzbild: kompaktes Raster in Anthrazit, Karten mit bestehenden
-Linien-Icons, klare Datenhierarchie. Breitbild und breite Tablets: zweispaltiges Raster
-(abzüglich Sidebar), Smartphone und schmale Ansichten: einspaltig.
-Zelte & Pflanzen: aktuelle Anzahl aktiver Pflanzen, je Zelt bis vier sichtbare Profile
-mit vorhandenen Titelbildern, Alter, Phase und Topf (falls vorhanden); weitere Profile
-über Zelt oder Pflanzenübersicht erreichbar. Archivpflanzen bleiben in der Pflanzenansicht.
-Klima: keine Sensoranbindung vorhanden; Temperatur/RLF/VPD als fehlend markiert.
-Letzte manuelle Messnotiz als unveränderter Text, keine Ableitung oder Simulation.
-Sollwerte bleiben in bestehenden Profilen und sind über die Karte erreichbar.
-Wasser/Nährstoffe: letzter Eintrag je Zelt und Art; 7-Tage-Verlauf zählt dokumentierte
-Einträge, keine Mengen, Termine oder Automatisierung. Zukünftige Einträge zählen nicht.
-Kosten: tatsächliche gespeicherte Ablesungen/Ausgaben, leere Werte ausdrücklich markiert.
-Notizen & Verlauf: jüngste zwei Notizen und drei weitere Einträge; der Kalender enthält
-weiterhin alle Daten. Alle sechs vorherigen Home-Schnellzugriffe und Backup-Hinweis
-bleiben verfügbar. Keine Änderung der Datenbank oder der Speicherlogik.
-Automatisierter Dashboard-Test: leere und gefüllte Zustände, Fotozuordnung, maskierte
-Texte, archivierte/zukünftige Einträge, Summen, Verlauf, Aktionen und unveränderte Daten.
-Nächster Schritt: P03 visuell abnehmen und P04 Pflanzenübersicht nach Vorgabe bearbeiten.
+P03 – ÜBERARBEITET NACH NUTZERWUNSCH
+Startseite bewusst vereinfacht: nur vorhandene Zelte, eigenständige Zelt-Symbole
+im Anthrazit-Grün-Stil, Zeltname und echte Anzahl aktiver Pflanzen. Kleines
+Zelt mit kleinerer Illustration. Beide Karten sind direkt anklickbar und öffnen
+die unveränderte Zeltansicht. Keine anderen Karten, Diagramme, Notizen oder
+Schnellzugriffe auf der Startseite. Die ursprüngliche P03-Version 4.12 bleibt
+als eigener Release gesichert; alle Daten und Detailansichten bleiben erhalten.
+Klima-Ratgeber, Inventar und Backup über Mehr; Kalender, Pflanzen, Galerie,
+Geräte und Kosten über ihre bisherigen Navigationseinträge. Der Hinweis auf
+Vollsicherung steht jetzt unter Mehr. Das automatische Update bleibt unverändert;
+Nutzer hat bestätigt, dass es nach Wartezeit funktioniert.
+Die Oberfläche wird künftig schrittweise vom reduzierten Startbildschirm aus aufgebaut.
+Automatisierter Test: exakt zwei Karten bei vorhandenen zwei Zelten, echte
+Pflanzenanzahl, passende Aktionen, unterschiedliche Symbolgrößen, unveränderte
+Daten und Zugriff auf bestehende Funktionen.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,
@@ -72,8 +68,8 @@ Mobile Feinanpassung und abschließender vollständiger Funktionstest.
 P01 färbt diese Ansichten lediglich ein; keine Strukturänderung erfolgt.
 
 TESTPROTOKOLL
-Bestanden: JavaScript-Syntax; Vergleich mit 4.11 (Funktionsmodule bytegleich außer
-Versionslabel und Home-Dashboard-Ausgabe in app.js sowie Versionskonstante in update.js); CSS-Struktur und Variablen;
+Bestanden: JavaScript-Syntax; Vergleich mit 4.12 (Funktionsmodule bytegleich außer
+Versionslabel, vereinfachter Startseite und Backup-Hinweis in app.js sowie Versionskonstante in update.js); CSS-Struktur und Variablen;
 automatisierte Logiktests für Dashboard, Navigation, Kalender, Geräte, Galerie, Pflanzenprofil, Backups,
 Konfliktschutz, verifizierte Release-Dateien und Update-Sicherheitsbedingungen.
 Nicht möglich: visueller Browser-Test inkl. Galerie-Interaktion im echten Browser,
