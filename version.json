@@ -1,9 +1,9 @@
 {
-  "version": "4.14",
+  "version": "4.15",
   "released": "2026-12-23",
   "notes": [
-    "Phasen-Editor im Pflanzenprofil: Keimling, Vegi, Blüte und Trocknung nachträglich korrigieren.",
-    "Bereits gespeicherte Phasenwechsel können mit Datum und Phase bearbeitet oder ergänzt werden.",
-    "Aktuelle Phase, Phasentage und Kalender werden anhand des korrigierten Verlaufs neu berechnet."
+    "Vier feste Phasen-Datumsfelder: Keimling, Veggie, Blüte, Trocknen.",
+    "Phase und Tag werden aus den gespeicherten Startdaten berechnet.",
+    "Hersteller-Blütedauer in Tagen: neongrüner Plan im Kalender, getrennt vom tatsächlichen Verlauf."
   ]
 }

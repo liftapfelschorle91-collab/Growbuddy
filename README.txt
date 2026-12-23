@@ -1,4 +1,4 @@
-GrowBuddy 4.14 – Dark Graphite / Phasenkorrektur
+GrowBuddy 4.15 – Dark Graphite / Vier Phasen und Hersteller-Blütedauer
 Stand: 23.12.2026
 
 INSTALLATION
@@ -62,23 +62,28 @@ Automatisierter Test: exakt zwei Karten bei vorhandenen zwei Zelten, echte
 Pflanzenanzahl, passende Aktionen, unterschiedliche Symbolgrößen, unveränderte
 Daten und Zugriff auf bestehende Funktionen.
 
-FEHLERBEHEBUNG 4.14 – PHASEN NACHTRÄGLICH BEARBEITEN
-Im Pflanzenprofil unter Übersicht oder Daten > Phasen bearbeiten: beliebige
-bestehende Phasen und Startdaten korrigieren, fehlende Keimling-, Vegi-, Blüte-
-und Trocknungsphase ergänzen. Pflanzenstart darf mit korrigiert werden.
-Die vorhandenen Phasen Ernte und Abgeschlossen bleiben auswählbar.
-Bei einer Korrektur des aktuellen Phasenwechsels in Stammdaten wird der bisherige
-Eintrag korrigiert statt ein neuer, vom alten Datum überdeckter Eintrag angelegt.
-Kalender: derselbe Tag korrigiert den vorhandenen wirksamen Wechsel, eine neue
-Datumsangabe wird auch bei identischer Phase gespeichert. Die chronologische
-Reihenfolge bestimmt die aktuelle Phase. Spätere Phasen werden nicht gelöscht.
-Bei widersprüchlichen Startdaten wird der Editor mit verständlichem Hinweis nicht
-gespeichert; zuvor gespeicherte Daten bleiben erhalten. Keine zukünftigen
-Phasenstarts. Vor jeder Phase-Korrektur wird ein lokaler Checkpoint erstellt.
-Getestet: rückdatierte Korrektur, gleicher Tag, gleiche Phase mit geändertem
-Datum, Legacy-Daten, alle vier Phasen, Kalenderzählung, Speichern/Neuladen der
-serialisierten Daten sowie unveränderte Fotos und andere Pflanzen.
-Visueller Browser- und Live-Cloud-Test noch offen.
+VERSION 4.15 – VIER PHASEN UND HERSTELLER-BLÜTEDAUER
+Pflanzenprofil > Phasen bearbeiten: exakt vier frei änderbare Datumsfelder,
+Keimling, Veggie, Blüte und Trocknen. Datum leeren entfernt die Phase aus
+dem aktiven Verlauf. Der zuletzt begonnene Abschnitt zählt (bei gleichem
+Datum die spätere der vier Phasen). Liegt ein eingegebenes Datum vor dem
+Pflanzenstart, wird dieser mit korrigiert. Tatsächliche Phasendaten dürfen
+nicht in der Zukunft liegen. Frühere, mehrfach gespeicherte oder durch
+Korrekturen ersetzte Phaseneinträge bleiben in der Datenbank erhalten,
+werden aber nicht mehr als aktive Phase angezeigt. Frühere Ernte- und
+Abgeschlossen-Einträge bleiben archiviert, gehören nicht zur Vier-Phasen-Ansicht.
+Kalender, Pflanzenprofil und Pflanzenübersicht berechnen den Tag inkl.
+Starttag (Tag 1) aus den aktiven Startdaten. Separates optionales
+Herstellerfeld: Blütedauer in ganzen Tagen, 1 bis 999. Ab eingetragenem
+Blütebeginn markiert der Kalender die Herstellerschätzung neongrün,
+inklusive des letzten geplanten Tages. Keine automatische Phasenumstellung
+oder erfundene Ernte. Tatsächlicher Trocknungsbeginn bleibt bearbeitbar.
+Die Felder werden im vorhandenen JSON-Datensatz gespeichert; keine
+Datenbankmigration, keine Änderung der Cloud-API, keine Fotolöschung.
+Getestet: vier Felder, rückdatierte und geleerte Phasen, Tagzählung 16/27,
+alte Mehrfacheinträge, getrennte Pflanzen, 60/63 Tage Herstellerplanung,
+Kalender-Markierung, serialisierte Speicherung, alle vorhandenen Logiktests.
+Visuelle Prüfung auf Android und Live-Cloud-Test noch ausstehend.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,
