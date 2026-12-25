@@ -1,4 +1,4 @@
-GrowBuddy 4.21 – Dark Graphite / Einträge und Kosten korrigieren
+GrowBuddy 4.22 – Dark Graphite / Cloud-Konflikt lösen
 Stand: 25.12.2026
 
 INSTALLATION
@@ -150,6 +150,16 @@ Alte Berichte ohne Zeitraum bleiben unverändert. Zählerstand: Vorschlag nach n
 Eingabetaste in Dialogen löst nur noch „Speichern“ aus, keine anderen Knöpfe.
 Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
 4.20. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
+
+VERSION 4.22 – CLOUD-KONFLIKT LÖSEN
+Bei einem Konflikt führt der Hinweis in der Kopfzeile (oder Cloud & Backup) zum Vergleich
+beider Stände. „Cloud-Stand übernehmen“ ersetzt den lokalen Stand; die Cloud wird dabei nur
+gelesen. Vorher entsteht der lokale Sicherungsstand „Vor Cloud-Übernahme“. Gelingt er nicht
+oder ändern sich Daten zwischendurch, wird nichts ersetzt. Nichts geschieht automatisch.
+Ursache behoben: Ging nur die Antwort der Cloud verloren, galt die eigene Speicherung als
+fremd. Die App merkt sich gesendete Zeitstempel (lokal) und erkennt sie wieder.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
+4.21. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,

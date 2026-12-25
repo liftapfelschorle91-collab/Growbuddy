@@ -1,6 +1,6 @@
 'use strict';
 // The installed program and the user's IndexedDB data are separate.
-const APP_RELEASE='4.21';
+const APP_RELEASE='4.22';
 const updateState={registration:null,candidate:null,checking:false,applying:false,started:false,error:'',lastCheck:'',dismissed:'',reloadTarget:'',watched:new WeakSet()};
 function updateCompare(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);if(!x.every(Number.isFinite)||!y.every(Number.isFinite))return 0;for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return Math.sign(d);}return 0;}
 function updateAsk(worker,kind='GET_RELEASE',payload={},timeout=3500){
