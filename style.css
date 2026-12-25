@@ -695,3 +695,25 @@ dialog .danger-fill { width:100%; margin-top:var(--space-2); color:var(--danger)
 .status .status-conflict { min-height:40px; padding:6px 10px; font-size:12px; color:var(--danger); border-color:var(--danger); background:var(--field); }
 .conflict-box,.conflict-mine { display:grid; gap:6px; margin:10px 0; padding:12px; border:1px solid var(--line-strong); border-radius:var(--radius-control); background:var(--field); overflow-wrap:anywhere; }
 .conflict-box { border-color:var(--danger); }
+
+/* 4.24 – larger tap targets in the calendar; arrows sit in the header, days use the full width */
+.cal-head { gap:6px; }
+.cal-head-actions { gap:4px; }
+.cal-head-actions .cal-today { min-height:44px; padding:6px 9px; }
+.cal-head-actions .cal-date-jump,.cal-head-actions .cal-arrow { width:42px; min-width:42px; height:44px; }
+.cal-head-actions .cal-arrow { background:var(--field); border:1px solid var(--line); border-radius:var(--radius-control); color:var(--text); }
+.cal-head-actions .glyph { width:20px; height:20px; }
+.cal-day { min-height:74px; }
+.cal-tracks { margin:5px 0 4px; }
+.cal-tracks-toggle,.cal-plan-label { min-height:40px; }
+.cal-filters select { min-height:44px; }
+.cal-plant-chips button { min-height:40px; padding:8px 11px; }
+.entrytools button { min-width:40px; min-height:44px; }
+@media (max-width:350px) {
+ .cal-head-actions { gap:2px; }
+ .cal-strip,.cal-lane { gap:1px; }
+ .cal-head-actions .cal-today { padding:6px; }
+ .cal-head-actions .cal-date-jump,.cal-head-actions .cal-arrow { width:40px; min-width:40px; }
+ .entrytools button { min-width:36px; }
+}
+@media (min-width:560px) { .cal-day { min-height:78px; } }

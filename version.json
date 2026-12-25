@@ -1,10 +1,8 @@
 {
-  "version": "4.23",
+  "version": "4.24",
   "released": "2026-12-25",
   "notes": [
-    "Fotos werden nur noch einmal aus der Cloud geladen und danach vom Gerät gezeigt. Das spart Datenvolumen.",
-    "Schon einmal angezeigte Fotos sind auch ohne Internet sichtbar.",
-    "Hochgeladene Fotos belegen auf dem Gerät weniger Speicher, bei gleicher Qualität.",
-    "Aus 4.22: Bei einem Cloud-Konflikt siehst du beide Stände im Vergleich und kannst den Cloud-Stand übernehmen."
+    "Kalender: Pfeile, Tage und Knöpfe sind größer und leichter zu treffen.",
+    "Zieht eine Pflanze in ein anderes Zelt, sind ihre früheren Einträge auch dort im Kalender sichtbar."
   ]
 }

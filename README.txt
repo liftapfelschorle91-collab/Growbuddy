@@ -1,4 +1,4 @@
-GrowBuddy 4.23 – Dark Graphite / Fotos sparsamer laden
+GrowBuddy 4.24 – Dark Graphite / Kalender leichter bedienen
 Stand: 25.12.2026
 
 INSTALLATION
@@ -170,6 +170,15 @@ gleicher Größe auflistet. Sonst bleibt sie. Cloud-Daten und Speicherpfade unve
 „Cloud überprüfen“ liest Fotos weiterhin direkt aus der Cloud.
 Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
 4.21 und 4.22. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
+
+VERSION 4.24 – KALENDER LEICHTER BEDIENEN
+Größere Tippflächen: Pfeile in der Kopfzeile, Tage über die volle Breite, Knöpfe höher.
+Weiterhin zehn Tage, Wischen und alle Funktionen unverändert.
+Zeltwechsel: Der Kalender eines Zelts zeigt alle Einträge der Pflanzen, die jetzt dort
+stehen. Im früheren Zelt bleiben die dort erfassten Einträge sichtbar. Nur die Anzeige ist
+geändert, das gespeicherte Zelt eines Eintrags bleibt.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
+4.23. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,

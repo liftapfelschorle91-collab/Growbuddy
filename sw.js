@@ -1,22 +1,22 @@
 
 'use strict';
 // Generated release manifest: install succeeds only when every byte matches the release.
-const RELEASE={"version": "4.23", "released": "2026-12-25", "notes": ["Fotos werden nur noch einmal aus der Cloud geladen und danach vom Gerät gezeigt. Das spart Datenvolumen.", "Schon einmal angezeigte Fotos sind auch ohne Internet sichtbar.", "Hochgeladene Fotos belegen auf dem Gerät weniger Speicher, bei gleicher Qualität.", "Aus 4.22: Bei einem Cloud-Konflikt siehst du beide Stände im Vergleich und kannst den Cloud-Stand übernehmen."]};
-const CACHE="growbuddy-v423-4ec3315cea35";
+const RELEASE={"version": "4.24", "released": "2026-12-25", "notes": ["Kalender: Pfeile, Tage und Knöpfe sind größer und leichter zu treffen.", "Zieht eine Pflanze in ein anderes Zelt, sind ihre früheren Einträge auch dort im Kalender sichtbar."]};
+const CACHE="growbuddy-v424-765999f2548e";
 const ASSETS={
-  "index.html": "c4685e3f33d0863933e6e4e4de19de236de2e50acfd2f3ba3a8e642600e37c9e",
+  "index.html": "63c1ce4ae9f4462c89628b83e20f2dde1b4c0ecdfaa2cdb29607943d333eec6e",
   "manifest.json": "15dea5afeff32daddcc388ed9c8b78c0f5cf11361ae081e61799151d7f4cee88",
   "icon192.png": "90d71f98e06760023f4f68a371652a5b49218c1d7c82df9d709a7711f7c27760",
   "icon512.png": "cbf0990c7332ef82845393972f3ee6ac99a26f568dce833da83532477c200ded",
-  "version.json": "f4b66bca9145793b9cbe3c9c75bd5b867618e4ef4b567e61de63025b94bdc390",
-  "app.js?v=423": "657af6398ab0e70b235b6aade493a1b49d4f84326bd78c428203e65f6fa85b7c",
-  "calendar.js?v=423": "4dcbbb905991f8456e5cde6f0c9d94f13aaeed7d913dcd61890a08f0cdf8df27",
-  "gallery.js?v=423": "524604af932a06e1c666e094a74e2e85fd01aebb3b9449a2688db43ea9819e36",
-  "profile.js?v=423": "ea8a66a9102768da01da6a2309c5205ad142451e70178d5e3f5e33935b6d1d68",
-  "devices.js?v=423": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
-  "safety.js?v=423": "d6c872027e4fd1b7aa57d6bfd55fb414ebfa9e5b64ed8534e321a1492870cf34",
-  "update.js?v=423": "64f57a98bf61db2f501311349f99bbcd39e86b4e8c0e29549a322a9fb4984b6c",
-  "style.css?v=423": "980fdb127ea6f7a59c9c1516d630f07fa5f07421a1321d33010e67ee2fef1dd0"
+  "version.json": "dd98621b7cf3e153d3bc031812e0bd51792fc9bc91d18b4542521a45c3c2fd9c",
+  "app.js?v=424": "e393ea77474cd4f6af9ed649368f993fdeaf744013a8ff8bcedebc210d5dce7b",
+  "calendar.js?v=424": "b1f27a320ef64b0d4ee0bae10a7fd4b7433854113cfa2c4f6b46192dd06c00d4",
+  "gallery.js?v=424": "524604af932a06e1c666e094a74e2e85fd01aebb3b9449a2688db43ea9819e36",
+  "profile.js?v=424": "ea8a66a9102768da01da6a2309c5205ad142451e70178d5e3f5e33935b6d1d68",
+  "devices.js?v=424": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
+  "safety.js?v=424": "d6c872027e4fd1b7aa57d6bfd55fb414ebfa9e5b64ed8534e321a1492870cf34",
+  "update.js?v=424": "c86efe11896e831781dc12ce60f1f07e7a455925242c119e8ede06be493ec60d",
+  "style.css?v=424": "5b13d78b99cbc054d131905b00f548e7491a0ff3136579f12dded821dd12da9a"
 };
 const scope=self.registration.scope;
 const urlFor=name=>new URL(name,scope).href;
