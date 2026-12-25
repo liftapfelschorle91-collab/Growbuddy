@@ -29,6 +29,7 @@ HTML, CSS, Vanilla JS ohne Build-Werkzeug. GitHub Pages liefert `main` aus. Supa
 - `calendar.js` Phasen und Kalender · `profile.js` Pflanzenprofil · `gallery.js` Fotos · `devices.js` App-Verknüpfungen
 - `safety.js` Sicherung und Wiederherstellung · `update.js` + `sw.js` Updates mit SHA-256-Prüfung
 - Pflanzen-Symbole je Phase (Bilder des Nutzers): `sprout.png`, `leaf.png` (Veggie, Standard), `bud.png`, `dry.png`, Auswahl in `plantGlyph` (`app.js`). Hauptmenü unten zeigt immer das Blatt.
+- Zelt-Bilder der Startseite (Bilder des Nutzers): `tent-large.png`, `tent-small.png`.
 - Foto-Speicher auf dem Gerät: Cache Storage `growbuddy-photos-v1` (`photoBlob`, `photoTidy` in `gallery.js`). Lokale Bildkopien nie verkleinern: Sicherung und Wiederherstellung nutzen sie.
 
 ## Ablauf für jede Version

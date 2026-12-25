@@ -1,10 +1,10 @@
 
 'use strict';
 // Generated release manifest: install succeeds only when every byte matches the release.
-const RELEASE={"version": "4.30", "released": "2026-12-25", "notes": ["Jede Phase hat jetzt ihr eigenes Symbol: Keimling, Veggie, Blüte und Trocknen. Es wechselt von selbst mit der eingetragenen Phase."]};
-const CACHE="growbuddy-v430-0f5fab17c50e";
+const RELEASE={"version": "4.31", "released": "2026-12-25", "notes": ["Neue Zelt-Bilder auf der Startseite: deine Bilder für das große und das kleine Zelt."]};
+const CACHE="growbuddy-v431-b980124e6034";
 const ASSETS={
-  "index.html": "6f915c1914d6639ee8829b983775503cc6219f7647e1b7e40bacc4f1494a35b3",
+  "index.html": "ce4c9c59ed78394af50bcaae4a0480cb18f7bd6aace6ea94d1f2653adb82c029",
   "manifest.json": "e19abda00fa3b05ebc6537340f076a6f52e46853a6380727b38e441f3c568ff0",
   "icon192.png": "649c6ba65542f501627dfda36272fa82a78cc0de618c0c1952abeb90795c9d7c",
   "icon512.png": "8ab3c69941d109a9596c4f688d2d582dce1d44cafbd1ef6e345cb1c5de5d19fb",
@@ -13,15 +13,17 @@ const ASSETS={
   "bud.png": "cdfb7f6cf6902480d32aef40d2a103b5c45686757d3bfd502b63286b014730ef",
   "sprout.png": "13eb7ab0ca38915b5ec302f6d2a51af0f3b56ec648c046ab3d1f7ca4d46578db",
   "dry.png": "a5710556df3a0e65e18da576f6046bc531c74ca07f1e15fcd946b58e00b3f8f0",
-  "version.json": "9be291febbd98f28e5c84057f88fc5d090c41439e79a4b6cdbdfd5c03e5347ff",
-  "app.js?v=430": "af965f0d6160ec3487ee0b8d78737d1dc2919238d497a5a191022083624dd104",
-  "calendar.js?v=430": "28064459f62d726ea718b6aeda414da647379fe6fbcf7400f3c18400f29e113e",
-  "gallery.js?v=430": "d530ec02fce2113bdb768a5a467824ad50daa33b9b0cd83ea22141bf4610e42d",
-  "profile.js?v=430": "051d7af61c2954c8d846af82e52879608f6b32542b5649c8afbce4cab019b3d9",
-  "devices.js?v=430": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
-  "safety.js?v=430": "d6c872027e4fd1b7aa57d6bfd55fb414ebfa9e5b64ed8534e321a1492870cf34",
-  "update.js?v=430": "77f14d37d3d47ef17eaed9a0c7ae38014992e6d4a191ab3f2328b442335a27d2",
-  "style.css?v=430": "1eb28525bc877f1af64a639b36c9ad135534481e4a133bdc7414e1ad2ed3d808"
+  "tent-large.png": "8f77b48f94b6b81f48dd2e2a4232bf7917f0710c9151cf7e9585c3e9113aa586",
+  "tent-small.png": "de6e0b0468a26daa7af8642564e63a6670538c04fc0982047577f8e4e9783c9c",
+  "version.json": "78ceee994de9cdfaec3f25e00b23b50c80845e8e864902e71cd15e7f3134afd9",
+  "app.js?v=431": "285a0b7975f77c1b9d44ef998446bf2313e56fad16109b841e033cbfe6fb0224",
+  "calendar.js?v=431": "28064459f62d726ea718b6aeda414da647379fe6fbcf7400f3c18400f29e113e",
+  "gallery.js?v=431": "d530ec02fce2113bdb768a5a467824ad50daa33b9b0cd83ea22141bf4610e42d",
+  "profile.js?v=431": "051d7af61c2954c8d846af82e52879608f6b32542b5649c8afbce4cab019b3d9",
+  "devices.js?v=431": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
+  "safety.js?v=431": "d6c872027e4fd1b7aa57d6bfd55fb414ebfa9e5b64ed8534e321a1492870cf34",
+  "update.js?v=431": "231fd16a44bf0f1f9bdaf8de87e09b7d3c837e3521e23e4980eb847055196bac",
+  "style.css?v=431": "ee21414b4346833d3072e185306d991e1b1d9d0c2d439745af71bf430304dedb"
 };
 const scope=self.registration.scope;
 const urlFor=name=>new URL(name,scope).href;

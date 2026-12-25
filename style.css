@@ -605,8 +605,8 @@ nav:empty{display:none}
  border: 1px solid var(--line); border-radius: var(--radius-card); color: var(--text); overflow: hidden;
 }
 .home-tent-picture { display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 1 / 1; background: var(--field); border-radius: var(--radius-control); min-width: 0; padding: 4px; }
-.home-tent-art { display: block; width: 100%; max-width: 220px; height: auto; }
-.home-tent-art-small { width: 76%; max-width: 168px; }
+.home-tent-art { display: block; width: 94%; max-width: 220px; aspect-ratio: 1; margin: auto; background: url(tent-large.png) center/contain no-repeat; }
+.home-tent-art-small { background-image: url(tent-small.png); }
 .home-tent-caption { min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 0 17px 0 2px; }
 .home-tent-name { font-size: clamp(13px,3.8vw,18px); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
 .home-tent-count { font-size: 12px; color: var(--green); line-height: 1.3; }

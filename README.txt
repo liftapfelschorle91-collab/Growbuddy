@@ -1,8 +1,8 @@
-GrowBuddy 4.30 – Dark Graphite / Symbole für alle Phasen
+GrowBuddy 4.31 – Dark Graphite / Neue Zelt-Bilder
 Stand: 25.12.2026
 
 INSTALLATION
-Alle 21 Dateien aus der ZIP gemeinsam entpacken und in das bestehende GitHub-Repository
+Alle 23 Dateien aus der ZIP gemeinsam entpacken und in das bestehende GitHub-Repository
 hochladen, einmal committen. Nicht das Repository, den Browser-Speicher oder die installierte
 Web-App löschen. Die bestehende URL verwenden. Vorher ist eine Vollsicherung inklusive
 Fotos (Cloud & Datensicherung > Vollsicherung erstellen > Teilen / Google Drive) empfohlen.
@@ -223,6 +223,13 @@ eingetragene Phase das Blatt. Das Symbol folgt den Phasendaten und wird nicht ge
 Hauptmenü immer Blatt.
 Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
 4.29. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
+
+VERSION 4.31 – NEUE ZELT-BILDER
+Bilder des Nutzers auf den beiden Zeltkarten der Startseite: tent-large.png (großes
+Zelt) und tent-small.png (kleines Zelt) statt der gezeichneten Zelte.
+Nur Darstellung, keine Änderung an Daten.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
+4.30. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,
