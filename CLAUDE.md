@@ -40,7 +40,8 @@ HTML, CSS, Vanilla JS ohne Build-Werkzeug. GitHub Pages liefert `main` aus. Supa
 Zurück zu einem alten Stand nur als neue Version mit höherer Nummer.
 
 ## Stand und Fahrplan
-Live ist 4.28.
+Live ist 4.29.
+- **In Arbeit:** Der Nutzer schickt eigene Bilder für alle Phasen. Bisher `leaf.png` (Standard) und `bud.png` (Blüte), Auswahl in `plantGlyph` (`app.js`). Hauptmenü unten zeigt immer das Blatt.
 - **Danach:** Optionale Mengen beim Gießen und Düngen (Liter, Dünger, pH, EC), Ein-Tipp-Eintrag erhalten; „Gespeichert · Rückgängig“.
 - **Als Nächstes:** Durchgänge vergleichen.
 - **Verworfen:** Direktstart fremder Apps (Chrome lässt es ohne Freigabe des Herstellers nicht zu).
