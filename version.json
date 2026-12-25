@@ -1,9 +1,10 @@
 {
-  "version": "4.22",
+  "version": "4.23",
   "released": "2026-12-25",
   "notes": [
-    "Bei einem Cloud-Konflikt siehst du beide Stände im Vergleich und kannst den Cloud-Stand übernehmen.",
-    "Der bisherige Stand wird vorher auf dem Gerät gesichert.",
-    "Weniger falsche Konflikte nach einem Verbindungsabbruch beim Speichern."
+    "Fotos werden nur noch einmal aus der Cloud geladen und danach vom Gerät gezeigt. Das spart Datenvolumen.",
+    "Schon einmal angezeigte Fotos sind auch ohne Internet sichtbar.",
+    "Hochgeladene Fotos belegen auf dem Gerät weniger Speicher, bei gleicher Qualität.",
+    "Aus 4.22: Bei einem Cloud-Konflikt siehst du beide Stände im Vergleich und kannst den Cloud-Stand übernehmen."
   ]
 }

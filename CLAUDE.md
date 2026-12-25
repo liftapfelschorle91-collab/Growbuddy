@@ -28,6 +28,7 @@ HTML, CSS, Vanilla JS ohne Build-Werkzeug. GitHub Pages liefert `main` aus. Supa
 - `app.js` Rendering, Aktionen (`act`), Sync, Kosten, Archiv, Zurück-Taste (`navSync`)
 - `calendar.js` Phasen und Kalender · `profile.js` Pflanzenprofil · `gallery.js` Fotos · `devices.js` App-Verknüpfungen
 - `safety.js` Sicherung und Wiederherstellung · `update.js` + `sw.js` Updates mit SHA-256-Prüfung
+- Foto-Speicher auf dem Gerät: Cache Storage `growbuddy-photos-v1` (`photoBlob`, `photoTidy` in `gallery.js`). Lokale Bildkopien nie verkleinern: Sicherung und Wiederherstellung nutzen sie.
 
 ## Ablauf für jede Version
 1. Eigenen Branch von `main` anlegen (z. B. `claude/growbuddy-4.21`).
@@ -39,8 +40,7 @@ HTML, CSS, Vanilla JS ohne Build-Werkzeug. GitHub Pages liefert `main` aus. Supa
 Zurück zu einem alten Stand nur als neue Version mit höherer Nummer.
 
 ## Stand und Fahrplan
-Live ist 4.21.
-- **4.22:** Optionale Mengen beim Gießen und Düngen (Liter, Dünger, pH, EC), Ein-Tipp-Eintrag erhalten; „Gespeichert · Rückgängig“.
-- **Danach:** „Cloud-Stand übernehmen“ bei Konflikt; Einträge beim Zeltwechsel im Kalender; Fotos nicht mehrfach laden, lokale Kopien nach Upload verkleinern; größere Tippflächen im Kalender; Textsuche im Verlauf; Durchgänge vergleichen.
+Live ist 4.23.
+- **Danach:** Optionale Mengen beim Gießen und Düngen (Liter, Dünger, pH, EC), Ein-Tipp-Eintrag erhalten; „Gespeichert · Rückgängig“.
+- **Als Nächstes:** Einträge beim Zeltwechsel im Kalender; größere Tippflächen im Kalender. Dann Textsuche im Verlauf; Durchgänge vergleichen.
 - **Verworfen:** Direktstart fremder Apps (Chrome lässt es ohne Freigabe des Herstellers nicht zu).
-- **Vom Nutzer noch zu bestätigen:** Zurück-Taste auf dem echten Android-Handy.

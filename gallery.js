@@ -29,6 +29,48 @@ function galleryRender(){
  ${groups.size?Array.from(groups,([d,es])=>`<section class="gallery-day"><h3>${E(de(d)||'Ohne Datum')} <small>${es.length} ${es.length===1?'Foto':'Fotos'}</small></h3><div class="gallery-grid">${es.map(galleryCard).join('')}</div></section>`).join(''):'<div class="card gallery-empty">'+glyph('photo')+'<h3>Keine Fotos in dieser Ansicht</h3><p class="muted">Ändere die Filter oder füge ein Foto hinzu.</p></div>'}
  ${rows.length>visible.length?`<button class="gallery-more" data-act="gmore">Weitere Fotos anzeigen · ${visible.length} von ${rows.length}</button>`:''}</section>`;
 }
+// Photo files never change under their path, so one download per device is enough.
+// The store only holds copies of files that exist in the cloud. Without it everything still works online.
+const PHOTO_STORE='growbuddy-photos-v1',PHOTO_STORE_MAX=300,photoPending=new Map(),photoUnconfirmed=new Set();
+const photoKey=path=>URLBASE+'/local-photo/'+path;
+async function photoStoreGet(path){try{const hit=await (await caches.open(PHOTO_STORE)).match(photoKey(path));const b=hit?await hit.blob():null;return b?.size?b:null;}catch{return null;}}
+async function photoStorePut(path,blob){
+ try{const c=await caches.open(PHOTO_STORE);await c.put(photoKey(path),new Response(blob,{headers:{'Content-Type':blob.type}}));
+  const keys=await c.keys();for(const k of keys.slice(0,Math.max(0,keys.length-PHOTO_STORE_MAX)))await c.delete(k);return true;
+ }catch{return false;}
+}
+async function photoStoreClear(){photoUnconfirmed.clear();try{await caches.delete(PHOTO_STORE);}catch{}}
+async function photoBlob(path){
+ const uid=session?.user?.id;if(!safePrivatePath(path,uid))throw Error('Ungültiger privater Speicherpfad.');
+ if(photoPending.has(path))return photoPending.get(path);
+ const promise=(async()=>{const stored=await photoStoreGet(path);if(stored)return stored;const b=await safeGetBlob(path);if(b.size&&b.type.startsWith('image/')&&session?.user?.id===uid)await photoStorePut(path,b);return b;})().finally(()=>photoPending.delete(path));
+ photoPending.set(path,promise);return promise;
+}
+// Sizes of the given files as listed by the cloud, newest first.
+async function photoCloudSizes(uid,paths){
+ const open=new Set(paths),sizes=new Map();
+ for(let page=0;page<20&&open.size;page++){
+  const rows=await api('/storage/v1/object/list/growbuddy-photos',{method:'POST',body:JSON.stringify({prefix:uid,limit:100,offset:page*100,sortBy:{column:'created_at',order:'desc'}})});if(!Array.isArray(rows))break;
+  for(const r of rows){const path=uid+'/'+r.name;if(open.delete(path))sizes.set(path,Number(r.metadata?.size));}
+  if(rows.length<100)break;
+ }
+ return sizes;
+}
+// After the upload the text copy inside the diary record is moved to the photo store in full quality.
+// Only for files the cloud lists with exactly the same size; anything else keeps its copy.
+let photoTidying=false;
+async function photoTidy(){
+ if(photoTidying||!session||!loaded)return;const uid=session.user.id;
+ const list=data.entries.filter(e=>e.photo&&e.photoPath&&!photoUnconfirmed.has(e.photoPath)&&safePrivatePath(e.photoPath,uid)).map(e=>({path:e.photoPath,photo:e.photo}));if(!list.length)return;
+ photoTidying=true;
+ try{
+  await refresh();const sizes=await photoCloudSizes(uid,list.map(x=>x.path)),moved=new Map();
+  for(const x of list){const blob=await (await fetch(x.photo)).blob();if(session?.user?.id!==uid)return;if(blob.size&&sizes.get(x.path)===blob.size&&await photoStorePut(x.path,blob))moved.set(x.path,x.photo);else photoUnconfirmed.add(x.path);}
+  if(!moved.size||session?.user?.id!==uid||!loaded)return;
+  for(const d of [data,...safeHistory.map(h=>h.data)])for(const e of d.entries)if(e.photo&&moved.get(e.photoPath)===e.photo)delete e.photo;
+  await local();
+ }finally{photoTidying=false;}
+}
 async function galleryBlob(e){
  if(!e)throw Error('Foto nicht gefunden');
  if(e.photo){if(!String(e.photo).startsWith('data:image/'))throw Error('Ungültiges Foto');return (await fetch(e.photo)).blob();}

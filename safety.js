@@ -67,7 +67,7 @@ async function safeDecode(text,password=''){
 async function safeFull(source,progress=()=>{}){
  const snap=safeCopy(source);safeDataCheck(snap);const photos=snap.entries.filter(e=>e.photo||e.photoPath||e.type==='Foto');const cache=new Map();
  for(let i=0;i<photos.length;i++){const e=photos[i];progress(i+1,photos.length);
-   if(!e.photo&&e.photoPath){if(!cache.has(e.photoPath)){const blob=await safeGetBlob(e.photoPath);if(!blob.size||!/^image\/(jpeg|png|webp|gif)$/i.test(blob.type))throw Error('Foto '+de(e.date)+' nicht lesbar. Vollsicherung abgebrochen.');const u=new Uint8Array(await blob.arrayBuffer());cache.set(e.photoPath,'data:'+blob.type+';base64,'+safeBytesToB64(u));}e.photo=cache.get(e.photoPath);}
+   if(!e.photo&&e.photoPath){if(!cache.has(e.photoPath)){const blob=await photoBlob(e.photoPath);if(!blob.size||!/^image\/(jpeg|png|webp|gif)$/i.test(blob.type))throw Error('Foto '+de(e.date)+' nicht lesbar. Vollsicherung abgebrochen.');const u=new Uint8Array(await blob.arrayBuffer());cache.set(e.photoPath,'data:'+blob.type+';base64,'+safeBytesToB64(u));}e.photo=cache.get(e.photoPath);}
    if(!e.photo)throw Error('Foto '+de(e.date)+' fehlt. Vollsicherung abgebrochen.');delete e.photoPath;
  }
  return safeDataCheck(snap,true);

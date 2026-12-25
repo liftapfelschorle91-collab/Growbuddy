@@ -1,4 +1,4 @@
-GrowBuddy 4.22 – Dark Graphite / Cloud-Konflikt lösen
+GrowBuddy 4.23 – Dark Graphite / Fotos sparsamer laden
 Stand: 25.12.2026
 
 INSTALLATION
@@ -160,6 +160,16 @@ Ursache behoben: Ging nur die Antwort der Cloud verloren, galt die eigene Speich
 fremd. Die App merkt sich gesendete Zeitstempel (lokal) und erkennt sie wieder.
 Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
 4.21. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
+
+VERSION 4.23 – FOTOS SPARSAMER LADEN
+Fotos kommen nach dem ersten Laden aus einem Foto-Speicher auf dem Gerät (Cache Storage
+„growbuddy-photos-v1“, höchstens 300 Bilder, älteste zuerst entfernt, beim Abmelden geleert).
+Hochgeladene Fotos lagen zusätzlich als Text im lokalen Datensatz und in den Sicherungsständen.
+Diese Kopie wandert unverändert in den Foto-Speicher, aber nur, wenn die Cloud die Datei mit
+gleicher Größe auflistet. Sonst bleibt sie. Cloud-Daten und Speicherpfade unverändert.
+„Cloud überprüfen“ liest Fotos weiterhin direkt aus der Cloud.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
+4.21 und 4.22. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,
