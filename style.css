@@ -643,7 +643,7 @@ nav:empty{display:none}
 .cal-plan-legend { background:var(--bloom-plan)!important; }
 .cal-plan-label { display:flex;align-items:center;gap:4px;min-height:32px;padding:4px 0;font-size:11px;color:var(--muted);overflow-wrap:anywhere;text-align:left;background:none;border:0; }
 .cal-plan-label .glyph { width:14px;height:14px; }
-.phase-plan-link { display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left; }
+.phase-plan-summary.phase-plan-link { display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left; }
 .phase-plan-link > span:not(.glyph) { display:grid;gap:4px;min-width:0; }
 .phase-plan-link .glyph { width:18px;color:var(--muted); }
 .phase-plan-summary { display:grid;gap:4px;color:var(--phase); }

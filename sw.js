@@ -2,7 +2,7 @@
 'use strict';
 // Generated release manifest: install succeeds only when every byte matches the release.
 const RELEASE={"version": "4.20", "released": "2026-12-25", "notes": ["Die Zurück-Taste führt eine Ansicht zurück und schließt offene Fenster. Erst auf der Startseite verlässt sie die App.", "Ein Tipp auf die Herstellerangabe springt im Kalender zum Stichtag.", "Aus den Fotos eines Zelts geht es direkt zurück zum Zelt."]};
-const CACHE="growbuddy-v420-7771019c349d";
+const CACHE="growbuddy-v420-d4676e46f54d";
 const ASSETS={
   "index.html": "53c09f80796ff255c26e12a144301aa661592e0255314a47ecae8cbc91d30073",
   "manifest.json": "15dea5afeff32daddcc388ed9c8b78c0f5cf11361ae081e61799151d7f4cee88",
@@ -16,7 +16,7 @@ const ASSETS={
   "devices.js?v=420": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
   "safety.js?v=420": "e8bfc0038f9739025209e161a2097e97255f622b059061feb3ade6f7c83bbf11",
   "update.js?v=420": "099a884ba7f0b5947caf14adec5af5d7f03404953d2c5eb91352c93ff1c7d33c",
-  "style.css?v=420": "43c04663f843435e3b7d7859183501d98bddfeae0d0a094a1de79ccf24647899"
+  "style.css?v=420": "9fb47fd4fb58f73a84101ae74f030cb557d5b442782b5856381b643b9a0f5e5b"
 };
 const scope=self.registration.scope;
 const urlFor=name=>new URL(name,scope).href;
