@@ -39,8 +39,7 @@ HTML, CSS, Vanilla JS ohne Build-Werkzeug. GitHub Pages liefert `main` aus. Supa
 Zurück zu einem alten Stand nur als neue Version mit höherer Nummer.
 
 ## Stand und Fahrplan
-Live ist 4.20.
-- **4.21:** Pflanze eines Eintrags ändern; Ablesungen, Ausgaben, Berichte und Inventar bearbeiten und löschen; Preis pro Gramm für einen Zeitraum statt aller Kosten; Zählerstand nach neuestem Datum vorschlagen.
+Live ist 4.21.
 - **4.22:** Optionale Mengen beim Gießen und Düngen (Liter, Dünger, pH, EC), Ein-Tipp-Eintrag erhalten; „Gespeichert · Rückgängig“.
 - **Danach:** „Cloud-Stand übernehmen“ bei Konflikt; Einträge beim Zeltwechsel im Kalender; Fotos nicht mehrfach laden, lokale Kopien nach Upload verkleinern; größere Tippflächen im Kalender; Textsuche im Verlauf; Durchgänge vergleichen.
 - **Verworfen:** Direktstart fremder Apps (Chrome lässt es ohne Freigabe des Herstellers nicht zu).
