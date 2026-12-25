@@ -685,9 +685,6 @@ dialog .danger-fill { width:100%; margin-top:var(--space-2); color:var(--danger)
 
 /* 4.21 – edit and delete costs, reports and inventory */
 .cost-tools { display:flex; flex-shrink:0; }
-.period-fields { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
-.report-hint { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
-.report-hint [hidden] { display:none; }
 .inventory-list { margin:12px 0; border-top:1px solid var(--line); }
 .inventory-list .cost-row { padding:6px 0; border-bottom:1px solid var(--line); }
 
@@ -754,3 +751,13 @@ nav button:not(.active) .glyph-leaf,.pp-tabs button:not(.active) .glyph-leaf,.pl
 /* 4.30 – one picture per phase */
 .glyph-sprout { background-image:url(sprout.png); }
 .glyph-dry { background-image:url(dry.png); }
+
+/* 4.32 – one simple bill per grow */
+.cost-extra { display:grid; grid-template-columns:minmax(0,1fr) 112px; gap:10px; }
+.cost-result { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 12px; margin:6px 0 14px; padding:12px; background:var(--field); border:1px solid var(--line); border-radius:var(--radius-control); }
+.cost-result b { font-size:19px; }
+.cost-result #cost-gram { color:var(--green); }
+.cost-result small { flex-basis:100%; }
+.cost-result [hidden] { display:none; }
+.cost-old { margin-top:18px; }
+.cost-old summary { cursor:pointer; padding:12px 0; color:var(--muted); font-size:14px; }

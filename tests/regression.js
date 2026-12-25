@@ -72,7 +72,7 @@ ok('Fotopfade in Cloud unverändert',row.data.entries.filter(e=>e.photoPath).map
 ok('Berechnung über Zeitumstellung/Jahreswechsel',await p.evaluate(()=>calShift('2026-10-01',62)==='2026-12-02'&&calShift('2026-12-20',59)==='2027-02-17'&&calShift('2027-03-01',59)==='2027-04-29'));
 // regression: alle Seiten
 for(const [s,t] of [['Home','.home-tent-card'],['Pflanzen','.plantcard'],['Galerie','.gallery-tile'],['Geräte','.device-card'],['Kosten','.metric'],['Mehr','.more-list']]){await act('nav:'+s);ok('Seite '+s,await p.locator(t).count()>0)}
-await act('nav:Kosten');ok('Kosten 53,20 €',(await p.locator('.metric').allTextContents()).join('|').includes('53,20'));
+await act('nav:Kosten');ok('Kosten 2,00 €/g',(await p.locator('.metric').allTextContents()).join('|').replace(/\u00a0/g,' ').includes('2,00 €/g'));
 await act('nav:Galerie');await p.waitForFunction(()=>[...document.querySelectorAll('.gallery-tile img')].every(i=>i.naturalWidth));await act('gpick:f');await act('gpick:f2');await act('gcompare');ok('Fotos laden + Vergleich',await p.locator('.gallery-compare-pics').count()>0);await act('gclose');
 await act('nav:Home');await act('tent:large');await p.locator('[data-plant=p1]').check();await act(`day:${D(-4)}`);await act('log:Wasser');await idle();ok('Wasser rückwirkend',row.data.entries.some(e=>e.type==='Wasser'&&e.date===D(-4)&&e.plant==='p1'));
 await act('log:Notiz');await p.fill('#modal [name=note]','x');await p.click('#modal [type=submit]');await idle();ok('Notiz',row.data.entries.some(e=>e.type==='Notiz'&&e.note==='x'&&e.date===D(-4)));

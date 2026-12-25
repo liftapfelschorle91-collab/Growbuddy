@@ -33,7 +33,7 @@ await p.goto('http://localhost:'+process.argv[3]+'/Growbuddy/');
 await p.fill('[name=email]','test@example.com');await p.fill('[name=password]','x');await p.click('#login button');await p.waitForSelector('.home-tent-card');await idle();
 
 const sub=()=>p.click('#modal [type=submit]'),val=n=>p.inputValue('#modal [name='+n+']'),fill=(n,v)=>p.fill('#modal [name='+n+']',v),open=()=>p.evaluate(()=>modal.open),E=i=>row.data.entries.find(e=>e.id===i),shot=n=>p.screenshot({path:S+'/shots/k_'+n+'.png'});
-const save=async()=>{await sub();await p.waitForFunction(()=>!modal.open);await idle()},change=async(n,v)=>{await fill(n,v);await p.locator('#modal [name='+n+']').blur()},total=()=>val('total').then(Number);
+const save=async()=>{await sub();await p.waitForFunction(()=>!modal.open);await idle()};
 const phases=pl=>p.evaluate(pl=>calPhaseDates(data.plants.find(x=>x.id===pl)),pl);
 // Pflanze eines Eintrags aendern
 await act('nav:Pflanzen');await act('profile:p1');await act('ptab:history');await act('edit:w');ok('Pflanze vorausgewaehlt, 3 Pflanzen',await val('plant')==='p1'&&await p.locator('#modal [name=plant] option').count()===3);await shot('eintrag');
@@ -45,33 +45,22 @@ await p.selectOption('#modal [name=plant]','p3');await save();const p1=await pha
 ok('Alter Phaseneintrag als ersetzt erhalten',E('c').plant==='p1'&&E('c').phaseSuperseded===true&&before0.every(i=>E(i)));
 await p.evaluate(()=>{data.plants.find(x=>x.id==='p2').archived=true;changed()});await idle();await act('edit:n');ok('Archivpflanze gekennzeichnet',(await p.locator('#modal [name=plant]').innerText()).includes('Beta · Großes Zelt (Archiv)'));await p.click('#close');await p.evaluate(()=>{delete data.plants.find(x=>x.id==='p2').archived;changed()});await idle();
 // Strom
-await act('nav:Kosten');await act('meter');await p.selectOption('#modal [name=tent]','large');ok('Zaehlerstand vom neuesten Datum, nicht zuletzt erfasst',await val('start')==='100',await val('start'));await p.click('#close');
+await act('nav:Kosten');await p.click('.cost-old summary');const old=async()=>{if(!await p.locator('.cost-old[open]').count())await p.click('.cost-old summary')};
 await act('meter:m');ok('Ablesung vorbelegt',[await val('tent'),await val('date'),await val('start'),await val('end'),await val('rate')].join()===['large',D(-3),0,100,.332].join());
 await fill('end','-1');await fill('start','110');await fill('end','105');await sub();await p.waitForTimeout(150);ok('Ungueltiger Stand abgelehnt, nichts geaendert',errs.splice(0).join().includes('kleiner')&&await p.evaluate(()=>data.meters[0].kwh===100));
 await fill('start','10');await fill('end','110.5');await fill('rate','0.4');await save();const m=row.data.meters;ok('Ablesung bearbeitet, kWh neu, keine neue',m.length===2&&m[0].id==='m'&&m[0].kwh===100.5&&m[0].rate===.4&&m[1].kwh===40);
-await act('meter:m');await fill('start','0');await fill('end','100');await fill('rate','0.332');await save();
+await old();await act('meter:m');await fill('start','0');await fill('end','100');await fill('rate','0.332');await save();
 // Ausgaben
-await act('expense:e');await fill('name','Dünger B');await fill('amount','25.5');await save();const x=row.data.expenses;ok('Ausgabe bearbeitet',x.length===3&&JSON.stringify(x[0])===JSON.stringify({id:'e',tent:'large',date:D(-3),name:'Dünger B',amount:25.5}),JSON.stringify(x[0]));
-await act('expense');await fill('name','Topf');await fill('amount','9');await p.selectOption('#modal [name=tent]','small');await save();ok('Neue Ausgabe weiterhin moeglich',row.data.expenses.at(-1).name==='Topf'&&row.data.expenses.length===4);
-await p.locator('#main').screenshot({path:S+'/shots/k_kosten.png'});
-// Bericht mit Zeitraum. Gross: Ablesungen 33,20 (-3) und 12 (-40), Ausgaben 25,50 (-3), 30 (-50), 7 ohne Datum
-const oldReport=JSON.stringify(row.data.reports[0]);await act('report');await p.selectOption('#modal [name=tent]','large');
-ok('Zeitraum ab Tag nach letztem Bericht bis heute',await val('from')===D(-29)&&await val('to')===D(0),await val('from'));ok('Nur Kosten im Zeitraum',await total()===58.7,await total());ok('Hinweis nennt Fehlendes ohne Datum',(await p.locator('#report-hint').innerText()).includes('1 Ablesung, 1 Ausgabe')&&(await p.locator('#report-hint').innerText()).includes('1 ohne Datum'));
-await change('from',D(-45));ok('Zeitraum geaendert -> Kosten folgen',await total()===70.7,await total());await change('to',D(-10));ok('Ende geaendert -> Kosten folgen',await total()===12);await change('to',D(0));
-await fill('total','99');await change('from',D(-60));ok('Eigene Gesamtkosten bleiben, Uebernehmen sichtbar',await total()===99&&await p.locator('#report-take').isVisible());await shot('bericht');await p.click('#report-take');ok('Uebernehmen setzt erfasste Kosten',await total()===100.7&&!await p.locator('#report-take').isVisible());
-await fill('grams','50');await change('to',D(-70));await sub();await p.waitForTimeout(150);ok('Ende vor Beginn abgelehnt',errs.splice(0).join().includes('vor dem Beginn')&&row.data.reports.length===1);
-await change('to',D(0));await change('from',D(-29));await save();const r=row.data.reports[1];ok('Bericht gespeichert mit Zeitraum',r.from===D(-29)&&r.to===D(0)&&r.total===58.7&&r.grams===50&&r.date===D(0),JSON.stringify(r));ok('Alter Bericht unveraendert',JSON.stringify(row.data.reports[0])===oldReport);
-ok('Liste zeigt Preis pro Gramm und Zeitraum',(await p.locator('#main').innerText()).replace(/\u00a0/g,' ').includes('1,17 €/g · 50 g · 58,70 €')&&(await p.locator('#main').innerText()).includes(de(D(-29))+' – '+de(D(0))));
-await act('report:r');ok('Alter Bericht: Zeitraum leer, Kosten unangetastet',await val('from')===''&&await total()===100);await fill('grams','40');await save();ok('Alter Bericht bearbeitet ohne Zusatzfelder',JSON.stringify(row.data.reports[0])===oldReport.replace('"grams":50','"grams":40'));
-await act('report:'+r.id);await change('from',D(-45));await save();ok('Neuer Bericht: Zeitraum nachtraeglich geaendert',row.data.reports[1].total===70.7&&row.data.reports[1].id===r.id&&row.data.reports.length===2);
+await old();await act('expense:e');await fill('name','Dünger B');await fill('amount','25.5');await save();const x=row.data.expenses;ok('Ausgabe bearbeitet',x.length===3&&JSON.stringify(x[0])===JSON.stringify({id:'e',tent:'large',date:D(-3),name:'Dünger B',amount:25.5}),JSON.stringify(x[0]));
+await old();await p.locator('#main').screenshot({path:S+'/shots/k_kosten.png'});
 // Loeschen
-await act('rm:reports:r');await idle();ok('Bericht geloescht mit Sicherungsstand',row.data.reports.length===1&&errs.splice(0).join().includes('löschen')&&await p.evaluate(()=>safeHistory[0].data.reports.length===2));
-await act('rm:meters:m0');await idle();await act('rm:expenses:e0');await idle();errs.splice(0);ok('Ablesung und Ausgabe geloescht, Rest bleibt',row.data.meters.map(q=>q.id).join()==='m'&&row.data.expenses.length===3);
+await act('rm:reports:r');await idle();ok('Bericht geloescht mit Sicherungsstand',row.data.reports.length===0&&errs.splice(0).join().includes('löschen')&&await p.evaluate(()=>safeHistory[0].data.reports.length===1));
+await old();await act('rm:meters:m0');await idle();await old();await act('rm:expenses:e0');await idle();errs.splice(0);ok('Ablesung und Ausgabe geloescht, Rest bleibt',row.data.meters.map(q=>q.id).join()==='m'&&row.data.expenses.length===2);
 // Inventar
 await act('nav:Mehr');await act('inventory');await shot('inventar');await fill('name','Schere');await p.press('#modal [name=name]','Enter');await p.waitForFunction(()=>!modal.open);await idle();ok('Eingabetaste fuegt hinzu, loescht nichts',row.data.inventory.map(q=>q.name).join()==='Zange,Erde 50 l,Schere'&&!errs.length);
 await act('inventory');await act('invedit:1');ok('Inventar vorbelegt',await val('name')==='Erde 50 l'&&await val('note')==='2 Säcke');await fill('note','1 Sack');await sub();await p.waitForSelector('.inventory-list');await idle();ok('Inventar bearbeitet, Liste wieder offen',JSON.stringify(row.data.inventory[1])===JSON.stringify({name:'Erde 50 l',note:'1 Sack'}));
 await act('invdelete:0');await idle();ok('Inventar geloescht',row.data.inventory.map(q=>q.name).join()==='Erde 50 l,Schere'&&await p.locator('.inventory-list .cost-row').count()===2);errs.splice(0);
 await p.evaluate(()=>{data.inventory.shift()});await act('invdelete:0');await p.waitForTimeout(100);ok('Zwischenzeitlich geaendert: nichts Falsches geloescht',errs.splice(0).join().includes('inzwischen')&&await p.evaluate(()=>data.inventory.length===1));await p.click('#close');
 for(const w of [320,390,768,1280]){await p.setViewportSize({width:w,height:844});let good=true;const fits=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&modal.scrollWidth<=modal.clientWidth);await act('nav:Kosten');good=good&&await fits();await act('report');good=good&&await fits();await p.click('#close');await act('nav:Mehr');await act('inventory');good=good&&await fits();await p.click('#close');ok('Breite '+w+' ohne Ueberlauf',good)}
-await p.setViewportSize({width:390,height:844});await p.reload();await p.waitForSelector('.home-tent-card');await idle();ok('Nach Neustart erhalten',await p.evaluate(()=>data.reports[0].total===70.7&&data.entries.find(e=>e.id==='w').plant==='p3'));
+await p.setViewportSize({width:390,height:844});await p.reload();await p.waitForSelector('.home-tent-card');await idle();ok('Nach Neustart erhalten',await p.evaluate(()=>data.meters.length===1&&data.entries.find(e=>e.id==='w').plant==='p3'));
 ok('Keine JS-Fehler',errs.length===0,errs.join('|'));console.log('FEHLER:',fails);await b.close();process.exit(0)})().catch(e=>{console.error(e);process.exit(2)});

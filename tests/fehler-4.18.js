@@ -37,12 +37,9 @@ const shift=(n)=>p.evaluate(n=>{const R=window.__R||(window.__R=Date),o=n*864e5;
 const vis=()=>p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
 const last=t=>p.evaluate(t=>data.entries.find(e=>e.type===t).date,t);
 const count=()=>p.evaluate(()=>data.entries.length);
-// 3 Zaehler
-await act('nav:Kosten');await act('meter');await p.selectOption('#modal [name=tent]','small');ok('Zaehler: kleines Zelt ohne Ablesung -> 0',await p.inputValue('#modal [name=start]')==='0',await p.inputValue('#modal [name=start]'));
-await p.selectOption('#modal [name=tent]','large');ok('Zaehler: zurueck auf gross -> 100',await p.inputValue('#modal [name=start]')==='100');
-await p.fill('#modal [name=start]','55');await p.selectOption('#modal [name=tent]','small');ok('Zaehler: eigene Eingabe bleibt',await p.inputValue('#modal [name=start]')==='55');
-await p.fill('#modal [name=end]','50');await p.click('#modal [type=submit]');await p.waitForTimeout(100);ok('Fehlermeldung, Dialog bleibt offen',errs.splice(0).join().includes('kleiner')&&await p.evaluate(()=>modal.open));
-await p.fill('#modal [name=end]','60');await p.click('#modal [type=submit]');await idle();ok('Nach Fehler erneut speicherbar, 5 kWh kleines Zelt',await p.evaluate(()=>{const m=data.meters.at(-1);return data.meters.length===2&&m.kwh===5&&m.tent==='small'}));
+// 3 Abrechnung: nach einem Fehler bleibt der Dialog offen und speicherbar
+await act('nav:Kosten');await act('report');await p.selectOption('#modal [name=tent]','small');await p.click('#modal [type=submit]');await p.waitForTimeout(100);ok('Fehlermeldung, Dialog bleibt offen',errs.splice(0).join().includes('Stromverbrauch')&&await p.evaluate(()=>modal.open));
+await p.fill('#modal [name=kwh]','5');await p.click('#modal [type=submit]');await idle();ok('Nach Fehler erneut speicherbar, 5 kWh kleines Zelt',await p.evaluate(()=>{const r=data.reports.at(-1);return data.reports.length===2&&r.kwh===5&&r.tent==='small'}));
 // 2 Doppeltippen
 await act('nav:Pflanzen');await act('profile:p1');let n0=await count();await act('log:Foto');await p.setInputFiles('#modal [name=photo]',S+'/neu/icon512.png');await p.evaluate(()=>{const b=document.querySelector('#modal [type=submit]');b.click();b.click()});await p.waitForTimeout(600);await idle();ok('Foto doppelt getippt -> 1 Eintrag',await count()-n0===1,await count()-n0);
 n0=await count();await act('log:Notiz');await p.evaluate(()=>{const b=document.querySelector('#modal [type=submit]');b.click();b.click()});await p.waitForTimeout(200);await idle();await act('log:Notiz');await p.click('#modal [type=submit]');await idle();ok('Notiz doppelt getippt -> 1, naechste Notiz geht',await count()-n0===2,await count()-n0);

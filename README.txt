@@ -1,4 +1,4 @@
-GrowBuddy 4.31 – Dark Graphite / Neue Zelt-Bilder
+GrowBuddy 4.32 – Dark Graphite / Einfacher Kostenrechner
 Stand: 25.12.2026
 
 INSTALLATION
@@ -230,6 +230,17 @@ Zelt) und tent-small.png (kleines Zelt) statt der gezeichneten Zelte.
 Nur Darstellung, keine Änderung an Daten.
 Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
 4.30. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
+
+VERSION 4.32 – EINFACHER KOSTENRECHNER
+Auf Wunsch des Nutzers: eine Abrechnung je Grow mit Stromverbrauch (kWh), Zusatzkosten
+(Text und Betrag) und Trockengewicht. Ergebnis: Gesamtkosten und Euro pro Gramm.
+Entfallen: Zählerstände, einzelne Ausgaben, Geräterechnung, Zeitraum und Zeltfilter.
+Vorhandene Ablesungen und Ausgaben bleiben unter „Frühere Einträge“ erhalten, bearbeitbar
+und löschbar. Abschlussberichte erscheinen als Abrechnung, ihre Werte bleiben gleich.
+Zusätzliche Felder kwh, rate, note, other an „reports“ im vorhandenen JSON. Der Strompreis
+kommt aus den Einstellungen und wird je Abrechnung festgehalten.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
+4.31. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,
