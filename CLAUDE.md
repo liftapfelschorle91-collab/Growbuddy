@@ -30,6 +30,7 @@ HTML, CSS, Vanilla JS ohne Build-Werkzeug. GitHub Pages liefert `main` aus. Supa
 - `safety.js` Sicherung und Wiederherstellung · `update.js` + `sw.js` Updates mit SHA-256-Prüfung
 - Pflanzen-Symbole je Phase (Bilder des Nutzers): `sprout.png`, `leaf.png` (Veggie, Standard), `bud.png`, `dry.png`, Auswahl in `plantGlyph` (`app.js`). Hauptmenü unten zeigt immer das Blatt.
 - Zelt-Bilder der Startseite (Bilder des Nutzers): `tent-large.png`, `tent-small.png`.
+- Kosten bewusst einfach (Wunsch des Nutzers): eine Abrechnung je Grow in `reports` (`kwh`, `rate`, `note`, `other`, `grams`, `total`), `costRender` und `reportEditor` in `app.js`. Alte `meters` und `expenses` nur noch unter „Frühere Einträge“.
 - Foto-Speicher auf dem Gerät: Cache Storage `growbuddy-photos-v1` (`photoBlob`, `photoTidy` in `gallery.js`). Lokale Bildkopien nie verkleinern: Sicherung und Wiederherstellung nutzen sie.
 
 ## Ablauf für jede Version
@@ -42,7 +43,7 @@ HTML, CSS, Vanilla JS ohne Build-Werkzeug. GitHub Pages liefert `main` aus. Supa
 Zurück zu einem alten Stand nur als neue Version mit höherer Nummer.
 
 ## Stand und Fahrplan
-Live ist 4.31.
+Live ist 4.32.
 - **Danach:** Optionale Mengen beim Gießen und Düngen (Liter, Dünger, pH, EC), Ein-Tipp-Eintrag erhalten; „Gespeichert · Rückgängig“.
 - **Als Nächstes:** Durchgänge vergleichen.
 - **Verworfen:** Direktstart fremder Apps (Chrome lässt es ohne Freigabe des Herstellers nicht zu).
