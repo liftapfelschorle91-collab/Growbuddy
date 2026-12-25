@@ -750,3 +750,7 @@ nav button:not(.active) .glyph-leaf,.pp-tabs button:not(.active) .glyph-leaf,.pl
 
 /* 4.29 – plants in bloom */
 .glyph-bud { background-image:url(bud.png); }
+
+/* 4.30 – one picture per phase */
+.glyph-sprout { background-image:url(sprout.png); }
+.glyph-dry { background-image:url(dry.png); }

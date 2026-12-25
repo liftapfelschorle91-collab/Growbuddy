@@ -32,16 +32,16 @@ const idle=()=>p.waitForFunction(()=>!busy&&!dirty&&safeReady&&!cloudChecking);
 await p.goto('http://localhost:'+process.argv[3]+'/Growbuddy/');
 await p.fill('[name=email]','test@example.com');await p.fill('[name=password]','x');await p.click('#login button');await p.waitForSelector('.home-tent-card');await idle();
 
-p.setDefaultTimeout(10000);const L=(f,a)=>p.evaluate(f,a),shot=n=>p.screenshot({path:S+'/shots/bud_'+n+'.png'}),kinds=s=>L(s=>[...document.querySelectorAll(s+' .glyph-leaf')].filter(e=>e.getClientRects().length).map(e=>getComputedStyle(e).backgroundImage.includes('bud.png')?'B':'L').join(''),s);
+p.setDefaultTimeout(10000);const L=(f,a)=>p.evaluate(f,a),shot=n=>p.screenshot({path:S+'/shots/bud_'+n+'.png'}),kinds=s=>L(s=>[...document.querySelectorAll(s+' .glyph-leaf')].filter(e=>e.getClientRects().length).map(e=>({sprout:'K',leaf:'V',bud:'B',dry:'T'})[getComputedStyle(e).backgroundImage.match(/(\w+)\.png/)[1]]).join(''),s);
 const phase=async(note,d)=>{await L(([n,d])=>calRecordPhase(['p3'],n,d),[note,d]);await idle()};
 ok('Bild ladbar, Ecken durchsichtig',await L(async()=>{const i=new Image();i.src='bud.png';await i.decode();const c=document.createElement('canvas');c.width=c.height=240;const x=c.getContext('2d');x.drawImage(i,0,0);const a=(u,v)=>x.getImageData(u,v,1,1).data[3];return i.naturalWidth===240&&!a(0,0)&&!a(239,239)&&a(120,130)===255}));
-await act('nav:Pflanzen');ok('Liste: Bluete, Bluete, Veggie',await kinds('.plantcard')==='BBL',await kinds('.plantcard'));ok('Leiste unten bleibt Blatt',await kinds('#nav')==='L');await shot('liste');
-await act('nav:Kalender');ok('Kalender',await kinds('.cal-plant-chips')==='BBL');await shot('kalender');await act('nav:Home');await act('tent:large');ok('Zelt',await kinds('.pp-plant-link')==='BB');await shot('zelt');
-await act('nav:Pflanzen');await act('profile:p3');ok('Profil Veggie: Blatt',await kinds('.pp-blank')==='L'&&await kinds('.pp-tabs')==='L');
+await act('nav:Pflanzen');ok('Liste: Bluete, Bluete, Veggie',await kinds('.plantcard')==='BBV',await kinds('.plantcard'));ok('Leiste unten bleibt Blatt',await kinds('#nav')==='V');await shot('liste');
+await act('nav:Kalender');ok('Kalender',await kinds('.cal-plant-chips')==='BBV');await shot('kalender');await act('nav:Home');await act('tent:large');ok('Zelt',await kinds('.pp-plant-link')==='BB');await shot('zelt');
+await act('nav:Pflanzen');await act('profile:p3');ok('Profil Veggie: Blatt',await kinds('.pp-blank')==='V'&&await kinds('.pp-tabs')==='V');
 // Umstellen ueber die Oberflaeche
-await act('log:Phase');await p.selectOption('#modal [name=phase]','Blüte');await p.click('#modal [type=submit]');await p.waitForFunction(()=>!modal.open);await idle();ok('Auf Bluete umgestellt: Symbol wechselt sofort',await kinds('.pp-blank')==='B'&&await kinds('.pp-tabs')==='B'&&await kinds('#nav')==='L');await shot('profil');
+await act('log:Phase');await p.selectOption('#modal [name=phase]','Blüte');await p.click('#modal [type=submit]');await p.waitForFunction(()=>!modal.open);await idle();ok('Auf Bluete umgestellt: Symbol wechselt sofort',await kinds('.pp-blank')==='B'&&await kinds('.pp-tabs')==='B'&&await kinds('#nav')==='V');await shot('profil');
 ok('Symbol wird nicht gespeichert',!/bud|leaf/.test(JSON.stringify(row.data)));
-await phase('Trocknung',D(0));ok('Trocknen: wieder Blatt',await kinds('.pp-blank')==='L');await phase('Blüte',D(-1));ok('Bluete vor heutigem Trocknen: Blatt',await kinds('.pp-blank')==='L');
+await phase('Trocknung',D(0));ok('Trocknen: eigenes Bild',await kinds('.pp-blank')==='T');await phase('Blüte',D(-1));ok('Bluete vor heutigem Trocknen: Trocknen',await kinds('.pp-blank')==='T');
 await L(()=>{const e=data.entries.find(e=>e.plant==='p3'&&e.type==='Phase'&&e.note==='Trocknung'&&!e.phaseSuperseded);calDeleteEntry(e)});await idle();ok('Trocknen entfernt: Bluete',await kinds('.pp-blank')==='B');
 await L(()=>{const q=data.plants.find(x=>x.id==='p2');q.archived=true;q.archivedAt=today();render()});await act('nav:Pflanzen');await p.click('.plant-archive summary');ok('Archiv behaelt Bluete, grau',await kinds('.plant-archive')==='B'&&await L(()=>getComputedStyle(document.querySelector('.plant-archive .glyph-bud')).filter.includes('grayscale')));
 for(const w of [320,390,768,1280]){await p.setViewportSize({width:w,height:844});let g=true;for(const s of ['Pflanzen','Kalender']){await act('nav:'+s);g=g&&await L(()=>document.documentElement.scrollWidth<=innerWidth)}ok('Breite '+w+' ohne Ueberlauf',g)}

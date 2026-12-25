@@ -1,7 +1,7 @@
 {
-  "version": "4.29",
+  "version": "4.30",
   "released": "2026-12-25",
   "notes": [
-    "Pflanzen in der Blüte zeigen jetzt dein Blüten-Symbol. Es wechselt von selbst mit der eingetragenen Phase."
+    "Jede Phase hat jetzt ihr eigenes Symbol: Keimling, Veggie, Blüte und Trocknen. Es wechselt von selbst mit der eingetragenen Phase."
   ]
 }

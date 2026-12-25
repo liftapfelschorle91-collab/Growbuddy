@@ -28,6 +28,7 @@ HTML, CSS, Vanilla JS ohne Build-Werkzeug. GitHub Pages liefert `main` aus. Supa
 - `app.js` Rendering, Aktionen (`act`), Sync, Kosten, Archiv, Zurück-Taste (`navSync`)
 - `calendar.js` Phasen und Kalender · `profile.js` Pflanzenprofil · `gallery.js` Fotos · `devices.js` App-Verknüpfungen
 - `safety.js` Sicherung und Wiederherstellung · `update.js` + `sw.js` Updates mit SHA-256-Prüfung
+- Pflanzen-Symbole je Phase (Bilder des Nutzers): `sprout.png`, `leaf.png` (Veggie, Standard), `bud.png`, `dry.png`, Auswahl in `plantGlyph` (`app.js`). Hauptmenü unten zeigt immer das Blatt.
 - Foto-Speicher auf dem Gerät: Cache Storage `growbuddy-photos-v1` (`photoBlob`, `photoTidy` in `gallery.js`). Lokale Bildkopien nie verkleinern: Sicherung und Wiederherstellung nutzen sie.
 
 ## Ablauf für jede Version
@@ -41,7 +42,6 @@ Zurück zu einem alten Stand nur als neue Version mit höherer Nummer.
 
 ## Stand und Fahrplan
 Live ist 4.29.
-- **In Arbeit:** Der Nutzer schickt eigene Bilder für alle Phasen. Bisher `leaf.png` (Standard) und `bud.png` (Blüte), Auswahl in `plantGlyph` (`app.js`). Hauptmenü unten zeigt immer das Blatt.
 - **Danach:** Optionale Mengen beim Gießen und Düngen (Liter, Dünger, pH, EC), Ein-Tipp-Eintrag erhalten; „Gespeichert · Rückgängig“.
 - **Als Nächstes:** Durchgänge vergleichen.
 - **Verworfen:** Direktstart fremder Apps (Chrome lässt es ohne Freigabe des Herstellers nicht zu).
