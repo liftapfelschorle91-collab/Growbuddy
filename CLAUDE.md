@@ -40,7 +40,7 @@ HTML, CSS, Vanilla JS ohne Build-Werkzeug. GitHub Pages liefert `main` aus. Supa
 Zurück zu einem alten Stand nur als neue Version mit höherer Nummer.
 
 ## Stand und Fahrplan
-Live ist 4.23.
+Live ist 4.24.
 - **Danach:** Optionale Mengen beim Gießen und Düngen (Liter, Dünger, pH, EC), Ein-Tipp-Eintrag erhalten; „Gespeichert · Rückgängig“.
-- **Als Nächstes:** Einträge beim Zeltwechsel im Kalender; größere Tippflächen im Kalender. Dann Textsuche im Verlauf; Durchgänge vergleichen.
+- **Als Nächstes:** Textsuche im Verlauf; Durchgänge vergleichen.
 - **Verworfen:** Direktstart fremder Apps (Chrome lässt es ohne Freigabe des Herstellers nicht zu).
