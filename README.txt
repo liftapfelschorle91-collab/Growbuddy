@@ -1,8 +1,8 @@
-GrowBuddy 4.15 – Dark Graphite / Vier Phasen und Hersteller-Blütedauer
-Stand: 23.12.2026
+GrowBuddy 4.18 – Dark Graphite / Vier Fehlerkorrekturen
+Stand: 25.12.2026
 
 INSTALLATION
-Alle 15 Dateien aus der ZIP gemeinsam entpacken und in das bestehende GitHub-Repository
+Alle 16 Dateien aus der ZIP gemeinsam entpacken und in das bestehende GitHub-Repository
 hochladen, einmal committen. Nicht das Repository, den Browser-Speicher oder die installierte
 Web-App löschen. Die bestehende URL verwenden. Vorher ist eine Vollsicherung inklusive
 Fotos (Cloud & Datensicherung > Vollsicherung erstellen > Teilen / Google Drive) empfohlen.
@@ -85,12 +85,44 @@ alte Mehrfacheinträge, getrennte Pflanzen, 60/63 Tage Herstellerplanung,
 Kalender-Markierung, serialisierte Speicherung, alle vorhandenen Logiktests.
 Visuelle Prüfung auf Android und Live-Cloud-Test noch ausstehend.
 
+VERSION 4.16 – NUR DER HERSTELLER-STICHTAG IST NEONGRÜN
+Ersetzt die Kalenderdarstellung aus 4.15: Die durchgehenden neongrünen Markierungen
+über die gesamte Herstellerdauer sind entfernt. Neongrün ist im Kalender nur noch
+der errechnete letzte Blütetag (Blütebeginn = Tag 1) sowie sein Legendenpunkt.
+Violette Blüteanzeige, Herstellerangabe und Enddatum bleiben. Der Stichtag wird
+bei jeder Anzeige aus Blütebeginn und Herstellerdauer berechnet, nicht gespeichert.
+Keine automatische Umstellung auf Trocknen. Geändert: calendar.js, style.css sowie
+Versionsangaben in app.js, index.html, update.js, version.json, sw.js, README.txt.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud: Stichtag bei einer und
+mehreren Pflanzen, Neuberechnung, Update 4.15 auf 4.16, unveränderte Daten,
+Hauptseiten, Fotovergleich, Vollsicherung, Offline-Start, 320/390/768/1280 px.
+Nicht getestet: echtes Android-Gerät, echte Supabase-Cloud, GitHub Pages live.
+
+VERSION 4.17 – HERSTELLERANGABE IM PFLANZENPROFIL VIOLETT
+„Hersteller-Blüte · … Tage“ im Pflanzenprofil (Übersicht und Daten) ist violett
+statt neongrün. Geändert: eine Farbangabe in style.css sowie Versionsangaben.
+Getestet wie 4.16 in Chromium mit Testdaten und nachgebildeter Cloud, inklusive
+Update 4.16 auf 4.17. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
+
+VERSION 4.18 – VIER FEHLERKORREKTUREN
+1. Tageswechsel: War „heute“ ausgewählt und die App über Nacht offen, gilt danach
+   der neue Tag. Ein bewusst gewählter anderer Tag bleibt ausgewählt.
+2. Doppeltes Tippen auf „Speichern“ in Dialogen speichert nur einmal.
+3. Strom erfassen: Zeltwechsel übernimmt den letzten Zählerstand dieses Zelts;
+   ein selbst eingetippter Wert bleibt stehen.
+4. Fertig hochgeladene Fotos werden sofort lokal vermerkt und nach einem
+   Abbruch nicht erneut gesendet. Speicherpfade und Datenstruktur unverändert.
+Geändert: app.js sowie Versionsangaben. Bereits vorhandene doppelte Einträge
+oder falsche Daten werden nicht automatisch verändert.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update
+von 4.15 und 4.17. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
+
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,
 Mobile Feinanpassung und abschließender vollständiger Funktionstest.
 P01 färbt diese Ansichten lediglich ein; keine Strukturänderung erfolgt.
 
-TESTPROTOKOLL
+TESTPROTOKOLL (STAND 4.15)
 Bestanden: JavaScript-Syntax; Vergleich mit 4.12 (Funktionsmodule bytegleich außer
 Versionslabel, vereinfachter Startseite und Backup-Hinweis in app.js sowie Versionskonstante in update.js); CSS-Struktur und Variablen;
 automatisierte Logiktests für Dashboard, Navigation, Kalender, Geräte, Galerie, Pflanzenprofil, Backups,

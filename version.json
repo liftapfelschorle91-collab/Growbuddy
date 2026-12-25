@@ -1,9 +1,10 @@
 {
-  "version": "4.15",
-  "released": "2026-12-23",
+  "version": "4.18",
+  "released": "2026-12-25",
   "notes": [
-    "Vier feste Phasen-Datumsfelder: Keimling, Veggie, Blüte, Trocknen.",
-    "Phase und Tag werden aus den gespeicherten Startdaten berechnet.",
-    "Hersteller-Blütedauer in Tagen: neongrüner Plan im Kalender, getrennt vom tatsächlichen Verlauf."
+    "Einträge unter „Heute“ landen auch dann am richtigen Tag, wenn die App über Nacht offen war.",
+    "Doppeltes Tippen auf „Speichern“ legt keine doppelten Fotos oder Einträge mehr an.",
+    "Strom erfassen: Beim Wechsel des Zelts wird dessen letzter Zählerstand übernommen.",
+    "Nach einem abgebrochenen Upload werden fertige Fotos nicht noch einmal hochgeladen."
   ]
 }
