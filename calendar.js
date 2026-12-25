@@ -119,7 +119,7 @@ function calTrack(p,days,showName){
 
  return `<div class="cal-track">${showName?`<div class="cal-track-name"><b>${E(p.name)}</b><small>${E(calPhaseDayLabel(p,day))}</small></div>`:''}<div class="cal-lane" aria-label="${E(p.name)} Phasenverlauf">${groups.map(g=>{const style=calPhaseStyles[g.state?.phase],n=g.end-g.start+1;return `<span class="cal-segment ${g.state?.start===days[g.start]?'cal-segment-start':''}" style="grid-column:${g.start+1}/span ${n};--phase:${style?.color||'#7c9385'}" title="${E((style?.label||'Nicht dokumentiert')+' · '+de(days[g.start])+'–'+de(days[g.end]))}">${n>1?E(style?.short||'–'):''}</span>`;}).join('')}</div>${planTrack}</div>`;
 }
-function calTargetsLabel(ps){const ts=targets();if(ts.length===1)return nameOf(ts[0]);if(ts.length>1)return ts.length+' Pflanzen';return ps.length>1?'Pflanze(n) auswählen':'Keine Pflanze ausgewählt';}
+function calTargetsLabel(ps){const ts=targets();if(ts.length===1)return nameOf(ts[0]);if(ts.length>1)return ts.length+' Pflanzen';return ps.length>1?ps.length+' Pflanzen':'Keine Pflanze';}
 function calendarRender(extra=''){
  const days=calRange(),es=filtered(),ps=calPlants(),multi=ps.length>1;
  const start=days[0],end=days.at(-1),monthName=d=>new Date(d+'T12:00:00').toLocaleDateString('de-DE',{month:'long',year:'numeric'});

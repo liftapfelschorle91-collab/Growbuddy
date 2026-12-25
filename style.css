@@ -644,3 +644,37 @@ nav:empty{display:none}
 .cal-plan-label { font-size:10px;color:var(--muted);overflow-wrap:anywhere; }
 .phase-plan-summary { display:grid;gap:4px;color:var(--phase); }
 .phase-plan-summary small { color:var(--muted); }
+
+/* 4.19 – archive, plant chooser and tidier lists. */
+.page-head { justify-content:flex-start; gap:4px; }
+.page-head h2 { flex:1; min-width:0; overflow-wrap:anywhere; }
+.more-group h3 { margin:16px 0 7px; font-size:13px; color:var(--muted); }
+.more-list { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius-card); overflow:hidden; }
+.more-list button { display:flex; align-items:center; gap:12px; width:100%; min-height:54px; padding:8px 12px; text-align:left; background:none; border:0; border-radius:0; }
+.more-list button + button { border-top:1px solid var(--line); }
+.more-list button:focus-visible { outline-offset:-2px; }
+.more-list span:not(.glyph) { flex:1; min-width:0; display:grid; gap:1px; }
+.more-list b { font-size:14px; font-weight:600; }
+.more-list small { font-size:12px; }
+.more-list .glyph { color:var(--green); }
+.more-list .glyph:last-child { width:16px; color:var(--muted); }
+.cost-row,.archive-note { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.cost-row > div,.archive-note > div { display:grid; gap:3px; min-width:0; overflow-wrap:anywhere; }
+.cost-row b,.archive-note b { font-size:14px; }
+.log-choice { display:flex; align-items:center; gap:12px; min-height:50px; padding:8px 10px; margin:8px 0; background:var(--field); border:1px solid var(--line); border-radius:var(--radius-control); cursor:pointer; }
+.log-choice .check { width:22px; height:22px; margin:0; flex-shrink:0; }
+.log-choice span { display:grid; gap:2px; min-width:0; overflow-wrap:anywhere; }
+.log-choice:has(:checked) { border-color:var(--accent-border); background:var(--accent-soft); }
+.plant-archive { margin-top:22px; border-top:1px solid var(--line); padding-top:6px; }
+.plant-archive summary { cursor:pointer; min-height:44px; display:list-item; padding:11px 2px; font-weight:650; }
+.plant-archive .tileicon,.plant-archive .planttext small { color:var(--muted); }
+.plant-manage { display:grid; gap:8px; }
+.plant-manage .wide { text-align:center; margin-top:0!important; }
+dialog p { margin:0 0 10px; }
+dialog .danger-fill { width:100%; margin-top:var(--space-2); color:var(--danger); border-color:var(--danger); background:var(--field); font-weight:650; }
+@media (max-width: 899px) {
+  #nav .nav-wide { display:none; }
+  #nav .nav-item { font-size:11px; }
+  #nav .nav-parent { color:var(--green); background:var(--accent-soft); border-color:var(--accent-border); }
+}
+.pp-hero.pp-hero-small { min-height:150px; }

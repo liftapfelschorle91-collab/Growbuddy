@@ -1,4 +1,4 @@
-GrowBuddy 4.18 – Dark Graphite / Vier Fehlerkorrekturen
+GrowBuddy 4.19 – Dark Graphite / Pflanzenarchiv und aufgeräumte Bedienung
 Stand: 25.12.2026
 
 INSTALLATION
@@ -116,6 +116,19 @@ Geändert: app.js sowie Versionsangaben. Bereits vorhandene doppelte Einträge
 oder falsche Daten werden nicht automatisch verändert.
 Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update
 von 4.15 und 4.17. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
+
+VERSION 4.19 – PFLANZENARCHIV UND AUFGERÄUMTE BEDIENUNG
+Archivieren: zusätzliche Felder „archived“ und „archivedAt“ am Pflanzendatensatz im
+vorhandenen JSON. Einträge, Phasen und Fotos bleiben unverändert; Zurückholen entfernt
+die Felder wieder. Archivierte Pflanzen fehlen in Zelt, Pflanzenliste und Kalender, ihre
+Fotos bleiben in der Galerie. Die Tageszählung stoppt am Archivtag.
+Endgültig löschen: entfernt Pflanze und ihre Einträge nach Bestätigung. Vorher
+entsteht ein lokaler Sicherungsstand (die letzten drei bleiben). Bilddateien in der
+Cloud werden nicht gelöscht. Kosten des Zelts bleiben.
+Bedienung: Eintragen oben im Pflanzenprofil, „Vor x Tagen“, Nachfrage bei fehlender
+Pflanzenauswahl, fünf Menüpunkte am Handy, „Mehr“ gruppiert. Keine Funktion entfernt.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
+4.15 und 4.18. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,

@@ -1,22 +1,22 @@
 
 'use strict';
 // Generated release manifest: install succeeds only when every byte matches the release.
-const RELEASE={"version": "4.18", "released": "2026-12-25", "notes": ["Einträge unter „Heute“ landen auch dann am richtigen Tag, wenn die App über Nacht offen war.", "Doppeltes Tippen auf „Speichern“ legt keine doppelten Fotos oder Einträge mehr an.", "Strom erfassen: Beim Wechsel des Zelts wird dessen letzter Zählerstand übernommen.", "Nach einem abgebrochenen Upload werden fertige Fotos nicht noch einmal hochgeladen."]};
-const CACHE="growbuddy-v418-d09a22b16430";
+const RELEASE={"version": "4.19", "released": "2026-12-25", "notes": ["Pflanzen archivieren und zurückholen oder endgültig löschen (Pflanzenprofil › Daten).", "Eintragen steht im Pflanzenprofil ganz oben, mit Anzeige wie „Vor 3 Tagen“ gegossen.", "Ohne ausgewählte Pflanze fragt die App, für welche der Eintrag gilt.", "Am Handy nur noch fünf Menüpunkte: Kosten und Geräte findest du unter „Mehr“."]};
+const CACHE="growbuddy-v419-587c7edd2d46";
 const ASSETS={
-  "index.html": "fed4a460aaf7d0f741333debe9ee9f7739cd33fee9d5eb3bb6dfc371d1d4036f",
+  "index.html": "71ad90e30ffaeb0a0d443e8031cbeadebeee8d21c366bf44376fbca16d633518",
   "manifest.json": "15dea5afeff32daddcc388ed9c8b78c0f5cf11361ae081e61799151d7f4cee88",
   "icon192.png": "90d71f98e06760023f4f68a371652a5b49218c1d7c82df9d709a7711f7c27760",
   "icon512.png": "cbf0990c7332ef82845393972f3ee6ac99a26f568dce833da83532477c200ded",
-  "version.json": "22c3b8963d91a67b547c3547922ed2155dc43512303e171d1f4de9319e4c03d0",
-  "app.js?v=418": "2169817a30e500e77c7bf7cef124dc28e986ec4789c860966d99249e412078ae",
-  "calendar.js?v=418": "4920b31e2084a9592580d0d1c70b944584647c306da12ed3db67adeca86e8af0",
-  "gallery.js?v=418": "71f68c28efea300dbcd4f681e7f9685e03c8cfe6101fd5034c3232d3ba4adc0a",
-  "profile.js?v=418": "3b56e47924d86a28f3e99ea04802abbc4aa9109046db200b644e4cb3a2c8a46b",
-  "devices.js?v=418": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
-  "safety.js?v=418": "e8bfc0038f9739025209e161a2097e97255f622b059061feb3ade6f7c83bbf11",
-  "update.js?v=418": "1f13c835627cbfd1a7ffad176a7b46a601b12f7e24e346e5ecff4a074af16c72",
-  "style.css?v=418": "610faeb7bc5c96ab37f92d1d5556124523097e73d3887ffd163555de85171e48"
+  "version.json": "d46a871aa269071e806fe55e8b6b6793242d8a431c657b2c759b23ba2e8526c8",
+  "app.js?v=419": "07f2822394873a8b47a7d161cc585dfad3b0bdbb9484eafede9618aae8a6cb58",
+  "calendar.js?v=419": "a057e1ec3e750e2636791326e41e4e48a639298aaa359f987ebe2f4f584cfb13",
+  "gallery.js?v=419": "ed8d045c12b6df37df7bbb22e83178ea85f923aea7f84ae80c3dde91b3393c95",
+  "profile.js?v=419": "521cccb4430228e3b0823f42bd2260067c3ae3a8655cdd08a39c0d5c8c6a8d59",
+  "devices.js?v=419": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
+  "safety.js?v=419": "e8bfc0038f9739025209e161a2097e97255f622b059061feb3ade6f7c83bbf11",
+  "update.js?v=419": "33f19f277c09c1eff34de803ad18fa5de3929c9d40374dc259819e42a2ad5c47",
+  "style.css?v=419": "f408f39927a61158d52f015403ae88e54d496b6f5cb08255c0f8ae5b25bfa10e"
 };
 const scope=self.registration.scope;
 const urlFor=name=>new URL(name,scope).href;

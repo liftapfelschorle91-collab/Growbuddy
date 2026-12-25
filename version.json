@@ -1,10 +1,10 @@
 {
-  "version": "4.18",
+  "version": "4.19",
   "released": "2026-12-25",
   "notes": [
-    "Einträge unter „Heute“ landen auch dann am richtigen Tag, wenn die App über Nacht offen war.",
-    "Doppeltes Tippen auf „Speichern“ legt keine doppelten Fotos oder Einträge mehr an.",
-    "Strom erfassen: Beim Wechsel des Zelts wird dessen letzter Zählerstand übernommen.",
-    "Nach einem abgebrochenen Upload werden fertige Fotos nicht noch einmal hochgeladen."
+    "Pflanzen archivieren und zurückholen oder endgültig löschen (Pflanzenprofil › Daten).",
+    "Eintragen steht im Pflanzenprofil ganz oben, mit Anzeige wie „Vor 3 Tagen“ gegossen.",
+    "Ohne ausgewählte Pflanze fragt die App, für welche der Eintrag gilt.",
+    "Am Handy nur noch fünf Menüpunkte: Kosten und Geräte findest du unter „Mehr“."
   ]
 }
