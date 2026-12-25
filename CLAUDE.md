@@ -40,7 +40,8 @@ HTML, CSS, Vanilla JS ohne Build-Werkzeug. GitHub Pages liefert `main` aus. Supa
 Zurück zu einem alten Stand nur als neue Version mit höherer Nummer.
 
 ## Stand und Fahrplan
-Live ist 4.25.
+Live ist 4.26.
 - **Danach:** Optionale Mengen beim Gießen und Düngen (Liter, Dünger, pH, EC), Ein-Tipp-Eintrag erhalten; „Gespeichert · Rückgängig“.
 - **Als Nächstes:** Durchgänge vergleichen.
 - **Verworfen:** Direktstart fremder Apps (Chrome lässt es ohne Freigabe des Herstellers nicht zu).
+- **Vom Nutzer noch zu bestätigen:** Kamera (4.26) auf dem echten Handy; legt die Kamera-App eine Kopie in der Handy-Galerie ab? Falls ja, Kamera direkt in der App anbieten.
