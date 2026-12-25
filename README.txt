@@ -1,4 +1,4 @@
-GrowBuddy 4.24 – Dark Graphite / Kalender leichter bedienen
+GrowBuddy 4.25 – Dark Graphite / Suche im Verlauf
 Stand: 25.12.2026
 
 INSTALLATION
@@ -179,6 +179,13 @@ stehen. Im früheren Zelt bleiben die dort erfassten Einträge sichtbar. Nur die
 geändert, das gespeicherte Zelt eines Eintrags bleibt.
 Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
 4.23. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
+
+VERSION 4.25 – SUCHE IM VERLAUF
+Suchfeld im Pflanzenprofil unter „Verlauf“, neben der Eintragsart und damit kombinierbar.
+Gesucht wird in Notiz, Eintragsart, Phase und angezeigtem Datum; Groß- und Kleinschreibung
+egal, mehrere Wörter müssen alle vorkommen. Nur Anzeige, keine Änderung an Daten.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
+4.24. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,

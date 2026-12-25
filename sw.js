@@ -1,22 +1,22 @@
 
 'use strict';
 // Generated release manifest: install succeeds only when every byte matches the release.
-const RELEASE={"version": "4.24", "released": "2026-12-25", "notes": ["Kalender: Pfeile, Tage und Knöpfe sind größer und leichter zu treffen.", "Zieht eine Pflanze in ein anderes Zelt, sind ihre früheren Einträge auch dort im Kalender sichtbar."]};
-const CACHE="growbuddy-v424-765999f2548e";
+const RELEASE={"version": "4.25", "released": "2026-12-25", "notes": ["Im Verlauf einer Pflanze kannst du jetzt suchen: nach Wörtern aus Notizen, Eintragsart, Phase oder Datum."]};
+const CACHE="growbuddy-v425-447ed6c90636";
 const ASSETS={
-  "index.html": "63c1ce4ae9f4462c89628b83e20f2dde1b4c0ecdfaa2cdb29607943d333eec6e",
+  "index.html": "efabcbcfbf4f8fdde9b7840f7426f4a219e575ddbaa4a0dcfa285a1b2954c84b",
   "manifest.json": "15dea5afeff32daddcc388ed9c8b78c0f5cf11361ae081e61799151d7f4cee88",
   "icon192.png": "90d71f98e06760023f4f68a371652a5b49218c1d7c82df9d709a7711f7c27760",
   "icon512.png": "cbf0990c7332ef82845393972f3ee6ac99a26f568dce833da83532477c200ded",
-  "version.json": "dd98621b7cf3e153d3bc031812e0bd51792fc9bc91d18b4542521a45c3c2fd9c",
-  "app.js?v=424": "e393ea77474cd4f6af9ed649368f993fdeaf744013a8ff8bcedebc210d5dce7b",
-  "calendar.js?v=424": "b1f27a320ef64b0d4ee0bae10a7fd4b7433854113cfa2c4f6b46192dd06c00d4",
-  "gallery.js?v=424": "524604af932a06e1c666e094a74e2e85fd01aebb3b9449a2688db43ea9819e36",
-  "profile.js?v=424": "ea8a66a9102768da01da6a2309c5205ad142451e70178d5e3f5e33935b6d1d68",
-  "devices.js?v=424": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
-  "safety.js?v=424": "d6c872027e4fd1b7aa57d6bfd55fb414ebfa9e5b64ed8534e321a1492870cf34",
-  "update.js?v=424": "c86efe11896e831781dc12ce60f1f07e7a455925242c119e8ede06be493ec60d",
-  "style.css?v=424": "5b13d78b99cbc054d131905b00f548e7491a0ff3136579f12dded821dd12da9a"
+  "version.json": "c5907142ac0f7dfe10352a3abdcfacf54cc1aa624cfba868859ee02ac42a923e",
+  "app.js?v=425": "c7cc1d12fb94257276c3d77b70f444ba5b60bbf41e04c1f9dde9fa16303744f9",
+  "calendar.js?v=425": "b1f27a320ef64b0d4ee0bae10a7fd4b7433854113cfa2c4f6b46192dd06c00d4",
+  "gallery.js?v=425": "524604af932a06e1c666e094a74e2e85fd01aebb3b9449a2688db43ea9819e36",
+  "profile.js?v=425": "118f5abd595dfaef29ea04804d35b2eab9ce421de8aafe7b771598db88d4a9e2",
+  "devices.js?v=425": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
+  "safety.js?v=425": "d6c872027e4fd1b7aa57d6bfd55fb414ebfa9e5b64ed8534e321a1492870cf34",
+  "update.js?v=425": "5628c86170cdfbed3496b4f16b17fba50fa6bf39d0445c7448be18493a069096",
+  "style.css?v=425": "1407287a080054997c6a5ad8b3cae2d80113fc8a8898c810b8d5374206189522"
 };
 const scope=self.registration.scope;
 const urlFor=name=>new URL(name,scope).href;

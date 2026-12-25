@@ -717,3 +717,7 @@ dialog .danger-fill { width:100%; margin-top:var(--space-2); color:var(--danger)
  .entrytools button { min-width:36px; }
 }
 @media (min-width:560px) { .cal-day { min-height:78px; } }
+
+/* 4.25 – search in the plant history */
+.pp-history-tools { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:10px; }
+.pp-history-tools input,.pp-history-tools select { min-height:44px; }
