@@ -747,3 +747,6 @@ dialog .danger-fill { width:100%; margin-top:var(--space-2); color:var(--danger)
 /* Inactive or archived: grey like the other icons there. */
 nav button:not(.active) .glyph-leaf,.pp-tabs button:not(.active) .glyph-leaf,.plant-archive .glyph-leaf { filter:grayscale(1) brightness(1.35); }
 .pp-blank .glyph-leaf { opacity:.35; }
+
+/* 4.29 – plants in bloom */
+.glyph-bud { background-image:url(bud.png); }

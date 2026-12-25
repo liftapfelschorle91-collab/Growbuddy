@@ -1,8 +1,8 @@
-GrowBuddy 4.28 – Dark Graphite / Neues Pflanzen-Symbol
+GrowBuddy 4.29 – Dark Graphite / Blüten-Symbol
 Stand: 25.12.2026
 
 INSTALLATION
-Alle 18 Dateien aus der ZIP gemeinsam entpacken und in das bestehende GitHub-Repository
+Alle 19 Dateien aus der ZIP gemeinsam entpacken und in das bestehende GitHub-Repository
 hochladen, einmal committen. Nicht das Repository, den Browser-Speicher oder die installierte
 Web-App löschen. Die bestehende URL verwenden. Vorher ist eine Vollsicherung inklusive
 Fotos (Cloud & Datensicherung > Vollsicherung erstellen > Teilen / Google Drive) empfohlen.
@@ -209,6 +209,13 @@ Kalender und Profil. Nicht ausgewählte Menüpunkte und Archiv zeigen es grau.
 Nur Darstellung, keine Änderung an Daten.
 Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
 4.27. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
+
+VERSION 4.29 – BLÜTEN-SYMBOL
+Pflanzen, deren aktuelle Phase Blüte ist, zeigen das Bild bud.png statt des Blatts:
+Pflanzenliste, Zelt, Kalender, Profil und Archiv. Alle anderen Phasen zeigen das Blatt.
+Das Symbol folgt den Phasendaten und wird nicht gespeichert. Hauptmenü immer Blatt.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
+4.28. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,

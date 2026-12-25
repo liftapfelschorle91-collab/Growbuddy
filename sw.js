@@ -1,24 +1,25 @@
 
 'use strict';
 // Generated release manifest: install succeeds only when every byte matches the release.
-const RELEASE={"version": "4.28", "released": "2026-12-25", "notes": ["Neues Pflanzen-Symbol: dein Blatt in Pflanzenliste, Menü, Zelt, Kalender und Profil."]};
-const CACHE="growbuddy-v428-89c306cd8a24";
+const RELEASE={"version": "4.29", "released": "2026-12-25", "notes": ["Pflanzen in der Blüte zeigen jetzt dein Blüten-Symbol. Es wechselt von selbst mit der eingetragenen Phase."]};
+const CACHE="growbuddy-v429-29e2b50805cf";
 const ASSETS={
-  "index.html": "33ef2ed80869068f6dce7361181e8267ee2ee4e5c6244d0dec56e1ff808ca5f5",
+  "index.html": "34f5b530c6836eee2b095604cc1b5fcc6cb1bc82d4c7ca38d0ac7e13711df36e",
   "manifest.json": "e19abda00fa3b05ebc6537340f076a6f52e46853a6380727b38e441f3c568ff0",
   "icon192.png": "649c6ba65542f501627dfda36272fa82a78cc0de618c0c1952abeb90795c9d7c",
   "icon512.png": "8ab3c69941d109a9596c4f688d2d582dce1d44cafbd1ef6e345cb1c5de5d19fb",
   "icon-maskable512.png": "3661e9a16537e0f57938b951ed9d3fd5a3c4b4c0ce5318976c147bf042cb36b7",
   "leaf.png": "9beecd6cbd7ce1a853e60338a5619679bf47d1950221b4d906833625bc6249e6",
-  "version.json": "c505907ded5875ea14c91174c3197e1265211a547ff6f17a6f26a2ec58ab9599",
-  "app.js?v=428": "726bd91796ddb9a51dbd683759c4d158d743ca5fbe9252c572431a2fca290605",
-  "calendar.js?v=428": "b1f27a320ef64b0d4ee0bae10a7fd4b7433854113cfa2c4f6b46192dd06c00d4",
-  "gallery.js?v=428": "d530ec02fce2113bdb768a5a467824ad50daa33b9b0cd83ea22141bf4610e42d",
-  "profile.js?v=428": "118f5abd595dfaef29ea04804d35b2eab9ce421de8aafe7b771598db88d4a9e2",
-  "devices.js?v=428": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
-  "safety.js?v=428": "d6c872027e4fd1b7aa57d6bfd55fb414ebfa9e5b64ed8534e321a1492870cf34",
-  "update.js?v=428": "c848b8183c6eb8c92624616ba972ca9f99faf34707bb3237389d7b7ab29eac88",
-  "style.css?v=428": "7f2443e4b97981363eb705e6d0e469c74a63c36ad10ba16ba0305be09b668acc"
+  "bud.png": "cdfb7f6cf6902480d32aef40d2a103b5c45686757d3bfd502b63286b014730ef",
+  "version.json": "b734807e8de83118d88c7ac986a4fe6f3e6b7bf2b205fa46add50cca3b6bab83",
+  "app.js?v=429": "851699ed1a91a8e87ed35c82353b4e3e0934f1b17221991adfd80fbd76ec00c2",
+  "calendar.js?v=429": "28064459f62d726ea718b6aeda414da647379fe6fbcf7400f3c18400f29e113e",
+  "gallery.js?v=429": "d530ec02fce2113bdb768a5a467824ad50daa33b9b0cd83ea22141bf4610e42d",
+  "profile.js?v=429": "051d7af61c2954c8d846af82e52879608f6b32542b5649c8afbce4cab019b3d9",
+  "devices.js?v=429": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
+  "safety.js?v=429": "d6c872027e4fd1b7aa57d6bfd55fb414ebfa9e5b64ed8534e321a1492870cf34",
+  "update.js?v=429": "07ec8caebdf5d7d7ee5799bf82210ec3fe8ab68e33550d626cd75b87a6886c05",
+  "style.css?v=429": "24e4099b99aad0ea2959d1d45b9052dbfd13d3958f3d124ec9b00d166a8d1f95"
 };
 const scope=self.registration.scope;
 const urlFor=name=>new URL(name,scope).href;

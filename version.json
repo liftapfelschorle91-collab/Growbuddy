@@ -1,7 +1,7 @@
 {
-  "version": "4.28",
+  "version": "4.29",
   "released": "2026-12-25",
   "notes": [
-    "Neues Pflanzen-Symbol: dein Blatt in Pflanzenliste, Menü, Zelt, Kalender und Profil."
+    "Pflanzen in der Blüte zeigen jetzt dein Blüten-Symbol. Es wechselt von selbst mit der eingetragenen Phase."
   ]
 }
