@@ -1,8 +1,8 @@
-GrowBuddy 4.27 – Dark Graphite / Neues Icon
+GrowBuddy 4.28 – Dark Graphite / Neues Pflanzen-Symbol
 Stand: 25.12.2026
 
 INSTALLATION
-Alle 17 Dateien aus der ZIP gemeinsam entpacken und in das bestehende GitHub-Repository
+Alle 18 Dateien aus der ZIP gemeinsam entpacken und in das bestehende GitHub-Repository
 hochladen, einmal committen. Nicht das Repository, den Browser-Speicher oder die installierte
 Web-App löschen. Die bestehende URL verwenden. Vorher ist eine Vollsicherung inklusive
 Fotos (Cloud & Datensicherung > Vollsicherung erstellen > Teilen / Google Drive) empfohlen.
@@ -202,6 +202,13 @@ Freistellen am Rand entfernt, Motiv unverändert. Neue Datei icon-maskable512.pn
 Hintergrund für den Android-Startbildschirm. Name, Adresse und Daten der App unverändert.
 Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
 4.26. Nicht getestet: Iconwechsel auf echtem Android-Gerät, echte Cloud, GitHub Pages live.
+
+VERSION 4.28 – NEUES PFLANZEN-SYMBOL
+Blatt vom Nutzer (leaf.png) statt des Keimling-Symbols in Pflanzenliste, Menü, Zelt,
+Kalender und Profil. Nicht ausgewählte Menüpunkte und Archiv zeigen es grau.
+Nur Darstellung, keine Änderung an Daten.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
+4.27. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,

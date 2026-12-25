@@ -737,3 +737,13 @@ dialog .danger-fill { width:100%; margin-top:var(--space-2); color:var(--danger)
 /* 4.27 – round app icon */
 .brand img { width:38px; height:38px; border-radius:50%; }
 .sidebar-brand img { width:38px; height:38px; border-radius:50%; }
+
+/* 4.28 – picture as plant symbol */
+.glyph-leaf { background:url(leaf.png) center/contain no-repeat; }
+.tileicon .glyph-leaf { width:34px; height:34px; }
+.navicon .glyph-leaf { width:26px; height:26px; margin:-1px; }
+.pp-plant-link>.glyph-leaf:first-child { width:27px; height:27px; }
+.cal-plant-chips .glyph-leaf { width:18px; height:18px; }
+/* Inactive or archived: grey like the other icons there. */
+nav button:not(.active) .glyph-leaf,.pp-tabs button:not(.active) .glyph-leaf,.plant-archive .glyph-leaf { filter:grayscale(1) brightness(1.35); }
+.pp-blank .glyph-leaf { opacity:.35; }
