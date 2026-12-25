@@ -1,4 +1,4 @@
-GrowBuddy 4.25 – Dark Graphite / Suche im Verlauf
+GrowBuddy 4.26 – Dark Graphite / Kamera
 Stand: 25.12.2026
 
 INSTALLATION
@@ -186,6 +186,15 @@ Gesucht wird in Notiz, Eintragsart, Phase und angezeigtem Datum; Groß- und Klei
 egal, mehrere Wörter müssen alle vorkommen. Nur Anzeige, keine Änderung an Daten.
 Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
 4.24. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
+
+VERSION 4.26 – KAMERA
+Beim Hinzufügen von Fotos gibt es „Kamera“ und „Aus Galerie“, dazu eine Vorschau. „Kamera“
+öffnet die Kamera-App des Handys; das Bild geht direkt an GrowBuddy und erhält das heutige
+Datum, solange das Datum nicht von Hand geändert wurde. Ob die Kamera-App zusätzlich eine
+Kopie in der Handy-Galerie ablegt, hängt vom Gerät ab. Am Computer nur Dateiauswahl.
+Bildgröße, Speicherpfade und Datenstruktur unverändert. Die App liest keine Handy-Ordner.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
+4.25. Nicht getestet: echte Kamera, echtes Android-Gerät, echte Cloud, GitHub Pages live.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,

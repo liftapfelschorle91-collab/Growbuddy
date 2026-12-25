@@ -1,22 +1,22 @@
 
 'use strict';
 // Generated release manifest: install succeeds only when every byte matches the release.
-const RELEASE={"version": "4.25", "released": "2026-12-25", "notes": ["Im Verlauf einer Pflanze kannst du jetzt suchen: nach Wörtern aus Notizen, Eintragsart, Phase oder Datum."]};
-const CACHE="growbuddy-v425-447ed6c90636";
+const RELEASE={"version": "4.26", "released": "2026-12-25", "notes": ["Neue Kamera-Taste: Foto aufnehmen und direkt bei der Pflanze speichern.", "Fotos aus der Galerie kannst du weiterhin auswählen. Vor dem Speichern siehst du eine Vorschau."]};
+const CACHE="growbuddy-v426-b477d3e1677a";
 const ASSETS={
-  "index.html": "efabcbcfbf4f8fdde9b7840f7426f4a219e575ddbaa4a0dcfa285a1b2954c84b",
+  "index.html": "2519796a423795ceb40779bf0a011bb2d9fcc00a9050ac17fb0dc5f050edd809",
   "manifest.json": "15dea5afeff32daddcc388ed9c8b78c0f5cf11361ae081e61799151d7f4cee88",
   "icon192.png": "90d71f98e06760023f4f68a371652a5b49218c1d7c82df9d709a7711f7c27760",
   "icon512.png": "cbf0990c7332ef82845393972f3ee6ac99a26f568dce833da83532477c200ded",
-  "version.json": "c5907142ac0f7dfe10352a3abdcfacf54cc1aa624cfba868859ee02ac42a923e",
-  "app.js?v=425": "c7cc1d12fb94257276c3d77b70f444ba5b60bbf41e04c1f9dde9fa16303744f9",
-  "calendar.js?v=425": "b1f27a320ef64b0d4ee0bae10a7fd4b7433854113cfa2c4f6b46192dd06c00d4",
-  "gallery.js?v=425": "524604af932a06e1c666e094a74e2e85fd01aebb3b9449a2688db43ea9819e36",
-  "profile.js?v=425": "118f5abd595dfaef29ea04804d35b2eab9ce421de8aafe7b771598db88d4a9e2",
-  "devices.js?v=425": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
-  "safety.js?v=425": "d6c872027e4fd1b7aa57d6bfd55fb414ebfa9e5b64ed8534e321a1492870cf34",
-  "update.js?v=425": "5628c86170cdfbed3496b4f16b17fba50fa6bf39d0445c7448be18493a069096",
-  "style.css?v=425": "1407287a080054997c6a5ad8b3cae2d80113fc8a8898c810b8d5374206189522"
+  "version.json": "bf749df4405083f7bc6ce7375d829e66dbdc338430927445a5dcefdaf75bd9c1",
+  "app.js?v=426": "f96f7113132049358688cabd8ab8f34b9823e389225ed83c26cc9e9ec20d78f9",
+  "calendar.js?v=426": "b1f27a320ef64b0d4ee0bae10a7fd4b7433854113cfa2c4f6b46192dd06c00d4",
+  "gallery.js?v=426": "d530ec02fce2113bdb768a5a467824ad50daa33b9b0cd83ea22141bf4610e42d",
+  "profile.js?v=426": "118f5abd595dfaef29ea04804d35b2eab9ce421de8aafe7b771598db88d4a9e2",
+  "devices.js?v=426": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
+  "safety.js?v=426": "d6c872027e4fd1b7aa57d6bfd55fb414ebfa9e5b64ed8534e321a1492870cf34",
+  "update.js?v=426": "d2a7965586b887f6fdf85a958ed07819d20667771a042dc86d93032f834c5435",
+  "style.css?v=426": "b89e0ebc91bc9d3557713576070b891a77fee6f3ffdd248c6f710646d52fba3e"
 };
 const scope=self.registration.scope;
 const urlFor=name=>new URL(name,scope).href;

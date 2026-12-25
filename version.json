@@ -1,7 +1,8 @@
 {
-  "version": "4.25",
+  "version": "4.26",
   "released": "2026-12-25",
   "notes": [
-    "Im Verlauf einer Pflanze kannst du jetzt suchen: nach Wörtern aus Notizen, Eintragsart, Phase oder Datum."
+    "Neue Kamera-Taste: Foto aufnehmen und direkt bei der Pflanze speichern.",
+    "Fotos aus der Galerie kannst du weiterhin auswählen. Vor dem Speichern siehst du eine Vorschau."
   ]
 }
