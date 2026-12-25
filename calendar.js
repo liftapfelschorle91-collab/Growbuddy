@@ -115,7 +115,7 @@ function calTrack(p,days,showName){
  const states=days.map(d=>calPhaseAt(p,d)),groups=[];
  for(let i=0;i<states.length;i++){const state=states[i],key=state?state.phase+'|'+state.start:'unknown',last=groups.at(-1);if(last?.key===key)last.end=i;else groups.push({key,state,start:i,end:i});}
  const onDay=calPhaseAt(p,day),plan=calBloomPlan(p);
- const planTrack=plan?`<div class="cal-plan-label">Hersteller: ${plan.count} Tage · bis ${E(de(plan.end))}</div>`:'';
+ const planTrack=plan?`<button class="cal-plan-label" data-act="day:${plan.end}" aria-label="${E(p.name)}: zum Hersteller-Stichtag ${E(de(plan.end))} springen"><span>Hersteller: ${plan.count} Tage · bis ${E(de(plan.end))}</span>${glyph('chevron')}</button>`:'';
 
  return `<div class="cal-track">${showName?`<div class="cal-track-name"><b>${E(p.name)}</b><small>${E(calPhaseDayLabel(p,day))}</small></div>`:''}<div class="cal-lane" aria-label="${E(p.name)} Phasenverlauf">${groups.map(g=>{const style=calPhaseStyles[g.state?.phase],n=g.end-g.start+1;return `<span class="cal-segment ${g.state?.start===days[g.start]?'cal-segment-start':''}" style="grid-column:${g.start+1}/span ${n};--phase:${style?.color||'#7c9385'}" title="${E((style?.label||'Nicht dokumentiert')+' · '+de(days[g.start])+'–'+de(days[g.end]))}">${n>1?E(style?.short||'–'):''}</span>`;}).join('')}</div>${planTrack}</div>`;
 }

@@ -1,10 +1,9 @@
 {
-  "version": "4.19",
+  "version": "4.20",
   "released": "2026-12-25",
   "notes": [
-    "Pflanzen archivieren und zurückholen oder endgültig löschen (Pflanzenprofil › Daten).",
-    "Eintragen steht im Pflanzenprofil ganz oben, mit Anzeige wie „Vor 3 Tagen“ gegossen.",
-    "Ohne ausgewählte Pflanze fragt die App, für welche der Eintrag gilt.",
-    "Am Handy nur noch fünf Menüpunkte: Kosten und Geräte findest du unter „Mehr“."
+    "Die Zurück-Taste führt eine Ansicht zurück und schließt offene Fenster. Erst auf der Startseite verlässt sie die App.",
+    "Ein Tipp auf die Herstellerangabe springt im Kalender zum Stichtag.",
+    "Aus den Fotos eines Zelts geht es direkt zurück zum Zelt."
   ]
 }

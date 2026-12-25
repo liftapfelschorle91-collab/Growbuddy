@@ -1,4 +1,4 @@
-GrowBuddy 4.19 – Dark Graphite / Pflanzenarchiv und aufgeräumte Bedienung
+GrowBuddy 4.20 – Dark Graphite / Zurück-Taste und Sprung zum Stichtag
 Stand: 25.12.2026
 
 INSTALLATION
@@ -129,6 +129,15 @@ Bedienung: Eintragen oben im Pflanzenprofil, „Vor x Tagen“, Nachfrage bei fe
 Pflanzenauswahl, fünf Menüpunkte am Handy, „Mehr“ gruppiert. Keine Funktion entfernt.
 Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
 4.15 und 4.18. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
+
+VERSION 4.20 – ZURÜCK-TASTE UND SPRUNG ZUM STICHTAG
+Zurück-Taste (Android und Browser): eine Ebene nach oben, offene Fenster werden zuerst
+geschlossen, auf der Startseite wird die App verlassen. Laufende Sicherungen und
+Updates werden dadurch nicht geschlossen. Adresse der App bleibt unverändert.
+Stichtag: Tippen auf „Hersteller: … Tage · bis …“ wählt den Tag im Kalender, im
+Pflanzenprofil öffnet sich dafür das Tagebuch. Keine Änderung an gespeicherten Daten.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
+4.15 und 4.19. Nicht getestet: echte Android-Zurück-Taste, echte Cloud, GitHub Pages live.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,

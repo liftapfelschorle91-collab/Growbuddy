@@ -18,7 +18,7 @@ function profileHero(p){
  <div class="pp-hero-bottom"><div><div class="pp-tent">${glyph('tent')} ${E(tentName(p.tent))}</div><h2>${E(p.name)}</h2><div class="pp-chips"><span>${E(phaseLabel(p))}</span>${age?'<span>Tag '+age+'</span>':''}${p.pot?'<span>'+E(p.pot)+'</span>':''}</div></div><button class="pp-cover-action" data-act="ptab:photos" aria-label="Titelbild ändern">${glyph('photo')}</button></div></div>
  <div class="pp-tabs" role="group" aria-label="Pflanzenprofil Bereiche">${profileTabs.map(([k,n,i])=>`<button data-act="ptab:${k}" aria-pressed="${profileUI.tab===k}" class="${profileUI.tab===k?'active':''}">${glyph(i)}<span>${n}</span></button>`).join('')}</div>`;
 }
-function profilePlan(p){return calBloomDays(p)?`<div class='card phase-plan-summary'><b>Hersteller-Blüte · ${calBloomDays(p)} Tage</b><small>${calBloomPlan(p)?'Voraussichtlich bis '+E(de(calBloomPlan(p).end)):'Blütebeginn noch nicht eingetragen'}</small></div>`:'';}
+function profilePlan(p){const n=calBloomDays(p),plan=calBloomPlan(p);if(!n)return '';const title=`<b>Hersteller-Blüte · ${n} Tage</b>`;return plan?`<button class="card phase-plan-summary phase-plan-link" data-act="stichtag:${E(p.id)}"><span>${title}<small>Voraussichtlich bis ${E(de(plan.end))} · im Kalender zeigen</small></span>${glyph('chevron')}</button>`:`<div class="card phase-plan-summary">${title}<small>Blütebeginn noch nicht eingetragen</small></div>`;}
 function profileLastCard(cls,icon,label,e){return `<div class="pp-last-${cls}">${glyph(icon)}<span><small>${label}</small><b>${e?E(agoLabel(e.date)):'Noch nie'}</b>${e&&calDayDiff(today(),e.date)>0?`<small>${E(de(e.date))}</small>`:''}</span></div>`;}
 function profileOverview(p,es){
  // Most used first: log, last care, then facts and reference values.
