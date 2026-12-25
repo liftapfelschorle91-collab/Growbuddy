@@ -682,3 +682,11 @@ dialog .danger-fill { width:100%; margin-top:var(--space-2); color:var(--danger)
   #nav .nav-parent { color:var(--green); background:var(--accent-soft); border-color:var(--accent-border); }
 }
 .pp-hero.pp-hero-small { min-height:150px; }
+
+/* 4.21 – edit and delete costs, reports and inventory */
+.cost-tools { display:flex; flex-shrink:0; }
+.period-fields { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
+.report-hint { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.report-hint [hidden] { display:none; }
+.inventory-list { margin:12px 0; border-top:1px solid var(--line); }
+.inventory-list .cost-row { padding:6px 0; border-bottom:1px solid var(--line); }

@@ -78,9 +78,22 @@ function calSavePlant(p,n,existing){
  calApplyDates(n,dates);changed();
 }
 function calEditEntry(e,form){
- if(!e)throw Error('Eintrag nicht gefunden.');const attrs=Object.fromEntries(form),p=e.type==='Phase'?data.plants.find(x=>x.id===e.plant):null;
+ if(!e)throw Error('Eintrag nicht gefunden.');const attrs=Object.fromEntries(form),from=data.plants.find(x=>x.id===e.plant),to=data.plants.find(x=>x.id===attrs.plant),moved=Boolean(to)&&attrs.plant!==e.plant;
+ if(!to)delete attrs.plant;
+ if(moved&&e.type==='Phase'){calMovePhase(e,from,to,attrs.note,attrs.date);return;}
+ const p=e.type==='Phase'?from:null;
  if(p){calValidatePhase(p,attrs.note,attrs.date);const dates=calPhaseDates(p);if(e.note!==attrs.note)dates[e.note]='';for(const x of calMainPhases)if(x!==attrs.note&&dates[x]===attrs.date)dates[x]='';dates[attrs.note]=attrs.date;safeCheckpoint('Vor Phasenkorrektur',data);calApplyDates(p,dates);changed();return;}
+ if(moved){attrs.tent=to.tent;if(from?.coverPhotoId===e.id)delete from.coverPhotoId;}
  Object.assign(e,attrs);changed();
+}
+// Move a phase start to another plant. Never replaces a phase already documented there.
+function calMovePhase(e,from,to,phase,when){
+ calValidatePhase(to,phase,when);const dates=calPhaseDates(to);
+ const taken=dates[phase]?phase:calMainPhases.find(x=>dates[x]===when);
+ if(taken)throw Error(to.name+' hat bereits „'+calPhaseName(taken)+'“ ab '+de(dates[taken])+'. Bitte dort über „Phasen bearbeiten“ ändern.');
+ safeCheckpoint('Vor Phasenkorrektur',data);
+ if(from){const old=calPhaseDates(from);if(old[e.note]===e.date)old[e.note]='';calApplyDates(from,old);}
+ e.phaseSuperseded=true;dates[phase]=when;calApplyDates(to,dates);changed();
 }
 function calTimelineSignature(p){return JSON.stringify([p.start,calPhaseDates(p),calBloomDays(p)]);}
 function calSaveTimeline(p,form,signature){

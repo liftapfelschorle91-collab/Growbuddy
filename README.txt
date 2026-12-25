@@ -1,4 +1,4 @@
-GrowBuddy 4.20 – Dark Graphite / Zurück-Taste und Sprung zum Stichtag
+GrowBuddy 4.21 – Dark Graphite / Einträge und Kosten korrigieren
 Stand: 25.12.2026
 
 INSTALLATION
@@ -138,6 +138,18 @@ Stichtag: Tippen auf „Hersteller: … Tage · bis …“ wählt den Tag im Kal
 Pflanzenprofil öffnet sich dafür das Tagebuch. Keine Änderung an gespeicherten Daten.
 Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
 4.15 und 4.19. Nicht getestet: echte Android-Zurück-Taste, echte Cloud, GitHub Pages live.
+
+VERSION 4.21 – EINTRÄGE UND KOSTEN KORRIGIEREN
+Eintrag bearbeiten: Die Pflanze ist änderbar, das Zelt des Eintrags folgt der neuen Pflanze.
+Ein Phasenbeginn wird nur übertragen, wenn er dort keine vorhandene Phase ersetzt; der alte
+Phaseneintrag bleibt mit „phaseSuperseded“ erhalten. Ein Titelbild wird bei Bedarf gelöst.
+Ablesungen, Ausgaben, Berichte und Inventar sind bearbeitbar und löschbar.
+Abschlussbericht: zusätzliche Felder „from“ und „to“ im vorhandenen JSON. Es zählen Kosten,
+deren Datum im Zeitraum liegt. Von Hand eingetragene Gesamtkosten bleiben stehen.
+Alte Berichte ohne Zeitraum bleiben unverändert. Zählerstand: Vorschlag nach neuestem Datum.
+Eingabetaste in Dialogen löst nur noch „Speichern“ aus, keine anderen Knöpfe.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
+4.20. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,
