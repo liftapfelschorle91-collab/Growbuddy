@@ -1,8 +1,8 @@
-GrowBuddy 4.26 – Dark Graphite / Kamera
+GrowBuddy 4.27 – Dark Graphite / Neues Icon
 Stand: 25.12.2026
 
 INSTALLATION
-Alle 16 Dateien aus der ZIP gemeinsam entpacken und in das bestehende GitHub-Repository
+Alle 17 Dateien aus der ZIP gemeinsam entpacken und in das bestehende GitHub-Repository
 hochladen, einmal committen. Nicht das Repository, den Browser-Speicher oder die installierte
 Web-App löschen. Die bestehende URL verwenden. Vorher ist eine Vollsicherung inklusive
 Fotos (Cloud & Datensicherung > Vollsicherung erstellen > Teilen / Google Drive) empfohlen.
@@ -195,6 +195,13 @@ Kopie in der Handy-Galerie ablegt, hängt vom Gerät ab. Am Computer nur Dateiau
 Bildgröße, Speicherpfade und Datenstruktur unverändert. Die App liest keine Handy-Ordner.
 Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
 4.25. Nicht getestet: echte Kamera, echtes Android-Gerät, echte Cloud, GitHub Pages live.
+
+VERSION 4.27 – NEUES ICON
+Icon vom Nutzer („Grow Tagebuch“) in Kopfzeile, Seitenleiste und als App-Icon. Reste vom
+Freistellen am Rand entfernt, Motiv unverändert. Neue Datei icon-maskable512.png mit dunklem
+Hintergrund für den Android-Startbildschirm. Name, Adresse und Daten der App unverändert.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
+4.26. Nicht getestet: Iconwechsel auf echtem Android-Gerät, echte Cloud, GitHub Pages live.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,

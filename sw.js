@@ -1,22 +1,23 @@
 
 'use strict';
 // Generated release manifest: install succeeds only when every byte matches the release.
-const RELEASE={"version": "4.26", "released": "2026-12-25", "notes": ["Neue Kamera-Taste: Foto aufnehmen und direkt bei der Pflanze speichern.", "Fotos aus der Galerie kannst du weiterhin auswählen. Vor dem Speichern siehst du eine Vorschau."]};
-const CACHE="growbuddy-v426-b477d3e1677a";
+const RELEASE={"version": "4.27", "released": "2026-12-25", "notes": ["Neues Icon: dein Grow-Tagebuch, in der App und auf dem Startbildschirm. Auf dem Startbildschirm kann der Wechsel etwas dauern."]};
+const CACHE="growbuddy-v427-e3f231a44a47";
 const ASSETS={
-  "index.html": "2519796a423795ceb40779bf0a011bb2d9fcc00a9050ac17fb0dc5f050edd809",
-  "manifest.json": "15dea5afeff32daddcc388ed9c8b78c0f5cf11361ae081e61799151d7f4cee88",
-  "icon192.png": "90d71f98e06760023f4f68a371652a5b49218c1d7c82df9d709a7711f7c27760",
-  "icon512.png": "cbf0990c7332ef82845393972f3ee6ac99a26f568dce833da83532477c200ded",
-  "version.json": "bf749df4405083f7bc6ce7375d829e66dbdc338430927445a5dcefdaf75bd9c1",
-  "app.js?v=426": "f96f7113132049358688cabd8ab8f34b9823e389225ed83c26cc9e9ec20d78f9",
-  "calendar.js?v=426": "b1f27a320ef64b0d4ee0bae10a7fd4b7433854113cfa2c4f6b46192dd06c00d4",
-  "gallery.js?v=426": "d530ec02fce2113bdb768a5a467824ad50daa33b9b0cd83ea22141bf4610e42d",
-  "profile.js?v=426": "118f5abd595dfaef29ea04804d35b2eab9ce421de8aafe7b771598db88d4a9e2",
-  "devices.js?v=426": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
-  "safety.js?v=426": "d6c872027e4fd1b7aa57d6bfd55fb414ebfa9e5b64ed8534e321a1492870cf34",
-  "update.js?v=426": "d2a7965586b887f6fdf85a958ed07819d20667771a042dc86d93032f834c5435",
-  "style.css?v=426": "b89e0ebc91bc9d3557713576070b891a77fee6f3ffdd248c6f710646d52fba3e"
+  "index.html": "19a71525ca9d6c666ef937ad44fcc390c0c1943e49c22a3aaddbd8aa1c965df8",
+  "manifest.json": "e19abda00fa3b05ebc6537340f076a6f52e46853a6380727b38e441f3c568ff0",
+  "icon192.png": "649c6ba65542f501627dfda36272fa82a78cc0de618c0c1952abeb90795c9d7c",
+  "icon512.png": "8ab3c69941d109a9596c4f688d2d582dce1d44cafbd1ef6e345cb1c5de5d19fb",
+  "icon-maskable512.png": "3661e9a16537e0f57938b951ed9d3fd5a3c4b4c0ce5318976c147bf042cb36b7",
+  "version.json": "47d780d24391b5723fc29321a46fdb2807868895a8bcea21dee6ee97676f4eac",
+  "app.js?v=427": "85d6846d4dfc0973043d4e64c91a6504037565680571918eeab875b5f661ce5a",
+  "calendar.js?v=427": "b1f27a320ef64b0d4ee0bae10a7fd4b7433854113cfa2c4f6b46192dd06c00d4",
+  "gallery.js?v=427": "d530ec02fce2113bdb768a5a467824ad50daa33b9b0cd83ea22141bf4610e42d",
+  "profile.js?v=427": "118f5abd595dfaef29ea04804d35b2eab9ce421de8aafe7b771598db88d4a9e2",
+  "devices.js?v=427": "ef00feb2aeaeeebb4285f56de3641806613d7d50bc60ab952d51a87d2200d4bc",
+  "safety.js?v=427": "d6c872027e4fd1b7aa57d6bfd55fb414ebfa9e5b64ed8534e321a1492870cf34",
+  "update.js?v=427": "eb860f5fbdbbdc804a8788b3c368d0884e500cfe7a132824cf15be29b221a515",
+  "style.css?v=427": "d880d421d0e4fc1a1071ba5dcdfa61c02a2843b57ad2daf4b470588f99cbe19b"
 };
 const scope=self.registration.scope;
 const urlFor=name=>new URL(name,scope).href;

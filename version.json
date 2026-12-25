@@ -1,8 +1,7 @@
 {
-  "version": "4.26",
+  "version": "4.27",
   "released": "2026-12-25",
   "notes": [
-    "Neue Kamera-Taste: Foto aufnehmen und direkt bei der Pflanze speichern.",
-    "Fotos aus der Galerie kannst du weiterhin auswählen. Vor dem Speichern siehst du eine Vorschau."
+    "Neues Icon: dein Grow-Tagebuch, in der App und auf dem Startbildschirm. Auf dem Startbildschirm kann der Wechsel etwas dauern."
   ]
 }

@@ -733,3 +733,7 @@ dialog .danger-fill { width:100%; margin-top:var(--space-2); color:var(--danger)
 .photo-preview img { width:72px; height:72px; object-fit:cover; border-radius:var(--radius-control); flex-shrink:0; }
 /* A computer has no camera app to open; there the button would only repeat the file dialog. */
 @media (hover:hover) and (pointer:fine) { .photo-camera { display:none; } }
+
+/* 4.27 – round app icon */
+.brand img { width:38px; height:38px; border-radius:50%; }
+.sidebar-brand img { width:38px; height:38px; border-radius:50%; }
