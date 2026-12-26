@@ -1,8 +1,8 @@
 {
-  "version": "4.32",
-  "released": "2026-12-25",
+  "version": "4.33",
+  "released": "2026-12-26",
   "notes": [
-    "Einfacher Kostenrechner: Stromverbrauch, Zusatzkosten und Trockengewicht eintragen – Euro und Euro pro Gramm werden sofort berechnet.",
-    "Ablesungen und Ausgaben aus dem alten Rechner bleiben unter „Frühere Einträge“ erhalten."
+    "Sicherungsstände vor großen Änderungen, zum Beispiel einer gelöschten Pflanze, bleiben länger erhalten: die letzten fünf.",
+    "Vor dem Wiederherstellen steht jetzt dabei, ab wann deine Einträge danach fehlen."
   ]
 }

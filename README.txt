@@ -1,4 +1,4 @@
-GrowBuddy 4.32 – Dark Graphite / Einfacher Kostenrechner
+GrowBuddy 4.33 – Dark Graphite / Sicherungsstände bleiben länger
 Stand: 25.12.2026
 
 INSTALLATION
@@ -241,6 +241,16 @@ Zusätzliche Felder kwh, rate, note, other an „reports“ im vorhandenen JSON.
 kommt aus den Einstellungen und wird je Abrechnung festgehalten.
 Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
 4.31. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
+
+VERSION 4.33 – SICHERUNGSSTÄNDE BLEIBEN LÄNGER
+Bisher blieben nur die letzten drei lokalen Stände, Tagesstände und kleine Löschungen
+verdrängten den Stand vor dem Löschen einer Pflanze. Jetzt getrennt: die letzten fünf vor
+großen Änderungen (Pflanze gelöscht, Wiederherstellung, Cloud-Übernahme) und die letzten
+drei sonstigen. Bei vollem Speicher werden zuerst die kleinen aufgegeben.
+Die Rückfrage beim Wiederherstellen nennt den Zeitpunkt, ab dem Einträge danach fehlen.
+Vorhandene Stände bleiben. Keine Änderung an Cloud-Daten.
+Getestet in Chromium mit Testdaten und nachgebildeter Cloud, inklusive Update von
+4.32. Nicht getestet: echtes Android-Gerät, echte Cloud, GitHub Pages live.
 
 P04–P10 – OFFEN
 Pflanzenübersicht, Klima/Sensoren, Bewässerung, Kalender/Aufgaben, Notizen/Verlauf,

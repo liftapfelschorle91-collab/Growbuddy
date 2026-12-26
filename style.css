@@ -761,3 +761,6 @@ nav button:not(.active) .glyph-leaf,.pp-tabs button:not(.active) .glyph-leaf,.pl
 .cost-result [hidden] { display:none; }
 .cost-old { margin-top:18px; }
 .cost-old summary { cursor:pointer; padding:12px 0; color:var(--muted); font-size:14px; }
+
+/* 4.33 – checkpoints kept longer */
+.safety-row span small { display:block; color:var(--green); }

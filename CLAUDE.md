@@ -31,6 +31,7 @@ HTML, CSS, Vanilla JS ohne Build-Werkzeug. GitHub Pages liefert `main` aus. Supa
 - Pflanzen-Symbole je Phase (Bilder des Nutzers): `sprout.png`, `leaf.png` (Veggie, Standard), `bud.png`, `dry.png`, Auswahl in `plantGlyph` (`app.js`). Hauptmenü unten zeigt immer das Blatt.
 - Zelt-Bilder der Startseite (Bilder des Nutzers): `tent-large.png`, `tent-small.png`.
 - Kosten bewusst einfach (Wunsch des Nutzers): eine Abrechnung je Grow in `reports` (`kwh`, `rate`, `note`, `other`, `grams`, `total`), `costRender` und `reportEditor` in `app.js`. Alte `meters` und `expenses` nur noch unter „Frühere Einträge“.
+- Lokale Sicherungsstände: 5 vor großen Änderungen (`safeLarge`) und 3 sonstige, getrennt gezählt (`safeKeep` in `safety.js`).
 - Foto-Speicher auf dem Gerät: Cache Storage `growbuddy-photos-v1` (`photoBlob`, `photoTidy` in `gallery.js`). Lokale Bildkopien nie verkleinern: Sicherung und Wiederherstellung nutzen sie.
 
 ## Ablauf für jede Version
